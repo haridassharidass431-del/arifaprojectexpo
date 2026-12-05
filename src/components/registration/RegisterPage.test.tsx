@@ -1,0 +1,29 @@
+import { fireEvent, render, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
+import { describe, expect, it } from 'vitest';
+import { EventProvider } from '../../context/EventContext';
+import { RegisterPage } from '../../pages/RegisterPage';
+
+describe('RegisterPage validation & honest backend warning', () => {
+  it('renders registration portal, lets user toggle 1-3 members, and shows validation errors without faking success', async () => {
+    render(
+      <EventProvider>
+        <MemoryRouter>
+          <RegisterPage />
+        </MemoryRouter>
+      </EventProvider>,
+    );
+
+    expect(screen.getByText(/Team Registration Portal/i)).toBeInTheDocument();
+
+    // Switch to 3 students and verify Member 3 fields render
+    fireEvent.click(screen.getByRole('button', { name: /3 Students/i }));
+    expect(screen.getByText(/Student Member 3/i)).toBeInTheDocument();
+
+    // Submit empty form -> must display validation errors and never fake success
+    fireEvent.click(screen.getByRole('button', { name: /Submit Team Registration/i }));
+
+    expect(await screen.findByText(/Team name is required/i)).toBeInTheDocument();
+    expect(screen.queryByText(/Registration Confirmed/i)).not.toBeInTheDocument();
+  });
+});

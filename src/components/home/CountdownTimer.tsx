@@ -1,0 +1,68 @@
+import { useEffect, useState } from 'react';
+
+interface TimeParts {
+  days: number;
+  hours: number;
+  minutes: number;
+  seconds: number;
+  isStarted: boolean;
+}
+
+function calculateRemaining(targetIso: string): TimeParts {
+  const targetMs = Date.parse(targetIso);
+  const diff = Number.isNaN(targetMs) ? 0 : targetMs - Date.now();
+  if (diff <= 0) {
+    return { days: 0, hours: 0, minutes: 0, seconds: 0, isStarted: true };
+  }
+  return {
+    days: Math.floor(diff / (1000 * 60 * 60 * 24)),
+    hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
+    minutes: Math.floor((diff / (1000 * 60)) % 60),
+    seconds: Math.floor((diff / 1000) % 60),
+    isStarted: false,
+  };
+}
+
+export function CountdownTimer({ targetIso }: { targetIso: string }) {
+  const [time, setTime] = useState<TimeParts>(() => calculateRemaining(targetIso));
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setTime(calculateRemaining(targetIso));
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [targetIso]);
+
+  if (time.isStarted) {
+    return (
+      <div className="inline-flex items-center gap-2 rounded-2xl border border-[#00D9FF]/40 bg-[#00D9FF]/15 px-5 py-3 font-mono text-sm font-bold text-[#00D9FF]">
+        PROJECT EXPO 2027 IS LIVE AT CAMPUS!
+      </div>
+    );
+  }
+
+  const units = [
+    { label: 'Days', value: time.days },
+    { label: 'Hours', value: time.hours },
+    { label: 'Mins', value: time.minutes },
+    { label: 'Secs', value: time.seconds },
+  ];
+
+  return (
+    <div className="grid grid-cols-4 gap-2.5 sm:gap-3.5" aria-label="Event countdown timer">
+      {units.map((unit) => (
+        <div
+          key={unit.label}
+          className="glass-card flex flex-col items-center justify-center rounded-2xl px-3 py-3 sm:px-5 sm:py-4"
+        >
+          <span className="font-mono text-2xl font-bold tracking-tight text-white sm:text-3xl">
+            {String(unit.value).padStart(2, '0')}
+          </span>
+          <span className="mt-1 text-[10px] font-bold tracking-widest text-[#00D9FF] uppercase sm:text-xs">
+            {unit.label}
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+}
