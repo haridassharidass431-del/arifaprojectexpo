@@ -8,7 +8,6 @@ const NAV_ITEMS = [
   { to: '/', label: 'Home' },
   { to: '/events', label: 'Events' },
   { to: '/contact', label: 'Contact & Schools' },
-  { to: '/promo-banners', label: 'Promo Kit' },
 ];
 
 export function Navbar() {
@@ -26,11 +25,11 @@ export function Navbar() {
               className="h-9 w-auto object-contain sm:h-11"
             />
           </div>
-          <div className="hidden sm:block">
-            <p className="font-display text-sm font-bold tracking-wider text-[#00D9FF]">
+          <div className="min-w-0">
+            <p className="max-w-[28vw] truncate font-display text-xs font-bold tracking-wide text-[#00D9FF] sm:max-w-none sm:text-sm sm:tracking-wider">
               {settings.eventName}
             </p>
-            <p className="text-[11px] font-medium tracking-wide text-slate-300">
+            <p className="hidden text-[11px] font-medium tracking-wide text-slate-300 sm:block">
               {settings.eventDate} • Nagapattinam
             </p>
           </div>
@@ -58,10 +57,10 @@ export function Navbar() {
         <div className="flex items-center gap-2.5">
           <Link
             to="/register"
-            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#FFC928] to-[#ffb300] px-4 py-2.5 text-sm font-extrabold text-[#080D2B] shadow-lg shadow-[#FFC928]/25 transition-all hover:scale-[1.03] hover:shadow-[#FFC928]/45 active:scale-[0.98]"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#FFC928] to-[#ffb300] px-2.5 py-2 text-xs font-extrabold text-[#080D2B] shadow-lg shadow-[#FFC928]/25 transition-all hover:scale-[1.03] hover:shadow-[#FFC928]/45 active:scale-[0.98] sm:gap-2 sm:px-4 sm:text-sm"
           >
             <Rocket className="h-4 w-4" />
-            <span>Register Now</span>
+            <span>Register</span>
           </Link>
 
           <button

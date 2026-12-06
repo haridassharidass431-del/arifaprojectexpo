@@ -13,14 +13,14 @@ export const EVENT_HELP_PHONE = '7339635485';
 export const EVENT_HELP_PHONE_INTERNATIONAL = `91${EVENT_HELP_PHONE}`;
 
 export const DEFAULT_EVENT_SETTINGS: EventSettings = {
-  eventName: 'PROJECT EXPO 2027',
+  eventName: 'PROJECT EXPO 2K27',
   tagline: 'DREAM • INNOVATE • CREATE',
   eventDate: '2 January 2027',
   eventIsoDate: '2027-01-02T09:00:00+05:30',
   collegeName: 'Arifa Institute of Technology',
   venue: 'Arifa Institute of Technology Campus, Block-1 & AIIC Arena',
   address: 'Esanoor, Keezhaiyur (PO), Nagapattinam (DT), Tamil Nadu, South India - 609304',
-  registrationDeadline: '28 December 2026',
+  registrationDeadline: '1 January 2027',
   contactNumber: '+91 73396 35485',
   whatsappNumber: EVENT_HELP_PHONE_INTERNATIONAL,
   email: 'contact@aitech.org.in',

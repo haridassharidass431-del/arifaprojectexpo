@@ -8,7 +8,7 @@ export function HeroSection() {
   const { settings } = useEventConfig();
 
   return (
-    <section className="relative overflow-hidden pb-16 pt-10 sm:pb-24 sm:pt-16">
+    <section className="relative overflow-hidden pb-10 pt-7 sm:pb-24 sm:pt-16">
       {/* Animated futuristic background */}
       <div className="bg-cyber-grid pointer-events-none absolute inset-0 opacity-70" />
       <div className="animate-pulse-glow pointer-events-none absolute -left-24 top-10 h-80 w-80 rounded-full bg-[#1746D2]/35 blur-[110px]" />
@@ -16,7 +16,7 @@ export function HeroSection() {
       <div className="pointer-events-none absolute bottom-0 left-1/2 h-64 w-96 -translate-x-1/2 rounded-full bg-[#00D9FF]/15 blur-[100px]" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="grid items-center gap-7 sm:gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Hero Copy */}
           <div className="lg:col-span-7">
             <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-[#00D9FF]/35 bg-[#00D9FF]/10 px-4 py-1.5 text-xs font-bold tracking-wider text-[#00D9FF] uppercase">
@@ -24,7 +24,7 @@ export function HeroSection() {
               <span>{settings.collegeName} • Nagapattinam</span>
             </div>
 
-            <h1 className="mt-5 font-display text-4xl font-bold leading-[1.05] tracking-tight text-white sm:text-6xl lg:text-[64px]">
+            <h1 className="animate-rise-in mt-4 break-words font-display text-[2.15rem] font-bold leading-[1.02] tracking-tight text-white sm:mt-5 sm:text-6xl lg:text-[64px]">
               <span className="bg-gradient-to-r from-white via-[#00D9FF] to-[#FFC928] bg-clip-text text-transparent">
                 {settings.eventName}
               </span>
@@ -34,16 +34,13 @@ export function HeroSection() {
               {settings.tagline}
             </p>
 
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-200 sm:text-lg">
-              Tamil Nadu&apos;s next-gen inter-school science &amp; technology showcase exclusively for{' '}
-              <span className="font-bold text-white">Class 10, 11 &amp; 12</span> students. Bring your
-              boldest prototypes, compete for exciting{' '}
-              <span className="font-bold text-[#FFC928]">Cash Prizes</span>, and earn official{' '}
-              <span className="font-bold text-[#00D9FF]">Participation Certificates</span>.
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-200 sm:mt-4 sm:text-lg">
+              Got an idea? Build it, show it, and have fun! Open to school students in{' '}
+              <span className="font-bold text-white">Classes 10, 11 &amp; 12</span>. Win prizes and get a certificate.
             </p>
 
             {/* Key Event Metadata Pills */}
-            <div className="mt-6 grid gap-3 sm:grid-cols-2">
+            <div className="mt-4 grid gap-2.5 sm:mt-6 sm:grid-cols-2 sm:gap-3">
               <div className="glass-card flex items-center gap-3 rounded-2xl px-4 py-3">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#1746D2]/40 text-[#00D9FF]">
                   <Calendar className="h-5 w-5" />
@@ -74,7 +71,7 @@ export function HeroSection() {
             </div>
 
             {/* Countdown Timer */}
-            <div className="mt-7">
+            <div className="mt-5 sm:mt-7">
               <p className="mb-2.5 text-xs font-bold tracking-widest text-slate-300 uppercase">
                 Countdown to Innovation Day
               </p>
@@ -82,7 +79,7 @@ export function HeroSection() {
             </div>
 
             {/* Primary & Secondary CTAs */}
-            <div className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center">
+            <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:items-center">
               <Link
                 to="/register"
                 className="inline-flex min-h-[54px] items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-[#FFC928] via-[#ffd754] to-[#ffb300] px-7 py-3.5 text-base font-extrabold text-[#080D2B] shadow-xl shadow-[#FFC928]/30 transition-all hover:scale-[1.03] hover:shadow-[#FFC928]/50 active:scale-[0.98]"

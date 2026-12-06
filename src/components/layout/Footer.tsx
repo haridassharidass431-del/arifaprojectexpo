@@ -76,11 +76,6 @@ export function Footer() {
                   School Outreach &amp; Invitation
                 </Link>
               </li>
-              <li>
-                <Link to="/promo-banners" className="transition hover:text-[#00D9FF]">
-                  Promotional Banners (Desktop &amp; Mobile)
-                </Link>
-              </li>
             </ul>
           </div>
 

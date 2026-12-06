@@ -8,7 +8,7 @@ export interface FaqItem {
 
 const EXPO_FAQS: FaqItem[] = [
   {
-    question: 'Who is eligible to participate in PROJECT EXPO 2027?',
+    question: 'Who can join PROJECT EXPO 2K27?',
     answer:
       'Students currently studying in Class 10, Class 11, or Class 12 in any recognized school are eligible to participate.',
   },

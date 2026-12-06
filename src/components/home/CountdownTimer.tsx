@@ -36,7 +36,7 @@ export function CountdownTimer({ targetIso }: { targetIso: string }) {
   if (time.isStarted) {
     return (
       <div className="inline-flex items-center gap-2 rounded-2xl border border-[#00D9FF]/40 bg-[#00D9FF]/15 px-5 py-3 font-mono text-sm font-bold text-[#00D9FF]">
-        PROJECT EXPO 2027 IS LIVE AT CAMPUS!
+        PROJECT EXPO 2K27 IS LIVE!
       </div>
     );
   }
