@@ -1,4 +1,4 @@
-import { ArrowRight, Award, Calendar, Compass, MapPin, Sparkles, Trophy, Users } from 'lucide-react';
+import { ArrowRight, Award, Calendar, Clock3, Compass, MapPin, Sparkles, Trophy, Users } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { COLLEGE_ASSETS } from '../../config/eventConfig';
 import { useEventConfig } from '../../context/EventContext';
@@ -8,7 +8,7 @@ export function HeroSection() {
   const { settings } = useEventConfig();
 
   return (
-    <section className="relative overflow-hidden pb-10 pt-7 sm:pb-24 sm:pt-16">
+    <section className="animate-opening relative overflow-hidden pb-10 pt-7 sm:pb-24 sm:pt-16">
       {/* Animated futuristic background */}
       <div className="bg-cyber-grid pointer-events-none absolute inset-0 opacity-70" />
       <div className="animate-pulse-glow pointer-events-none absolute -left-24 top-10 h-80 w-80 rounded-full bg-[#1746D2]/35 blur-[110px]" />
@@ -33,6 +33,23 @@ export function HeroSection() {
             <p className="mt-4 font-display text-lg font-bold tracking-[0.22em] text-[#FFC928] uppercase sm:text-xl">
               {settings.tagline}
             </p>
+
+            <div className="mt-4 grid grid-cols-2 gap-2 sm:max-w-xl sm:gap-3">
+              <div className="animate-prize-pop flex min-h-[68px] items-center gap-2.5 rounded-2xl border border-[#FFC928]/60 bg-gradient-to-r from-[#FFC928]/25 to-amber-500/10 px-3 py-2.5 shadow-lg shadow-[#FFC928]/10 sm:min-h-[76px] sm:gap-3 sm:px-4">
+                <Trophy className="h-7 w-7 shrink-0 text-[#FFC928] sm:h-8 sm:w-8" />
+                <div>
+                  <p className="font-display text-sm font-black leading-tight text-[#FFC928] sm:text-lg">WIN CASH PRIZES!</p>
+                  <p className="mt-0.5 text-[10px] font-semibold leading-tight text-slate-100 sm:text-xs">Show your best project</p>
+                </div>
+              </div>
+              <div className="flex min-h-[68px] items-center gap-2.5 rounded-2xl border border-[#00D9FF]/40 bg-[#00D9FF]/10 px-3 py-2.5 sm:min-h-[76px] sm:gap-3 sm:px-4">
+                <Clock3 className="h-6 w-6 shrink-0 text-[#00D9FF] sm:h-7 sm:w-7" />
+                <div>
+                  <p className="text-[9px] font-bold uppercase tracking-wide text-slate-300 sm:text-[10px]">Register by</p>
+                  <p className="font-display text-xs font-extrabold leading-tight text-white sm:text-sm">{settings.registrationDeadline}</p>
+                </div>
+              </div>
+            </div>
 
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-200 sm:mt-4 sm:text-lg">
               Got an idea? Build it, show it, and have fun! Open to school students in{' '}

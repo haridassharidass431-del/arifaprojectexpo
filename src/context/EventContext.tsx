@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
 import { DEFAULT_EVENT_CATEGORIES } from '../config/defaultCategories';
-import { APPS_SCRIPT_URL, DEFAULT_EVENT_SETTINGS, EVENT_HELP_PHONE_INTERNATIONAL } from '../config/eventConfig';
+import { APPS_SCRIPT_URL, DEFAULT_EVENT_SETTINGS, EVENT_HELP_PHONE_INTERNATIONAL, EVENT_REGISTRATION_DEADLINE } from '../config/eventConfig';
 import { fetchPublicConfig } from '../services/api';
 import type { EventCategory, EventSettings } from '../types/expo';
 
@@ -39,6 +39,8 @@ export function EventProvider({ children }: { children: ReactNode }) {
                 key !== 'contactNumber' && key !== 'whatsappNumber' && typeof val === 'string' && val.trim() !== '',
               ),
             ),
+            eventName: DEFAULT_EVENT_SETTINGS.eventName,
+            registrationDeadline: EVENT_REGISTRATION_DEADLINE,
             contactNumber: '+91 73396 35485',
             whatsappNumber: EVENT_HELP_PHONE_INTERNATIONAL,
           }));
@@ -70,6 +72,8 @@ export function EventProvider({ children }: { children: ReactNode }) {
                 key !== 'contactNumber' && key !== 'whatsappNumber' && typeof val === 'string' && val.trim() !== '',
               ),
             ),
+            eventName: DEFAULT_EVENT_SETTINGS.eventName,
+            registrationDeadline: EVENT_REGISTRATION_DEADLINE,
             contactNumber: '+91 73396 35485',
             whatsappNumber: EVENT_HELP_PHONE_INTERNATIONAL,
           }));

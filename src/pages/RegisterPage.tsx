@@ -143,7 +143,7 @@ export function RegisterPage() {
 
   if (receipt) {
     return (
-      <div className="py-12 sm:py-16">
+      <div className="animate-opening py-8 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <RegistrationReceipt
             result={receipt}
@@ -162,7 +162,7 @@ export function RegisterPage() {
   const activeMembers = form.members.slice(0, form.memberCount);
 
   return (
-    <div className="py-12 sm:py-16">
+    <div className="animate-opening py-8 sm:py-16">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <div className="text-center">
           <span className="inline-block rounded-full border border-[#FFC928]/40 bg-[#FFC928]/10 px-4 py-1 text-xs font-bold tracking-widest text-[#FFC928] uppercase">
@@ -196,7 +196,7 @@ export function RegisterPage() {
 
         <form onSubmit={handleSubmit} noValidate className="mt-8 space-y-8">
           {/* Section 1: Team Information */}
-          <section className="glass-card rounded-3xl p-6 sm:p-8">
+          <section className="animate-rise-in glass-card rounded-3xl p-5 [animation-delay:100ms] sm:p-8">
             <div className="flex items-center gap-3 border-b border-white/10 pb-4">
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#1746D2]/40 text-[#00D9FF]">
                 <Rocket className="h-5 w-5" />
@@ -293,7 +293,7 @@ export function RegisterPage() {
           </section>
 
           {/* Section 2: Student Members */}
-          <section className="glass-card rounded-3xl p-6 sm:p-8">
+          <section className="animate-rise-in glass-card rounded-3xl p-5 [animation-delay:200ms] sm:p-8">
             <div className="flex items-center gap-3 border-b border-white/10 pb-4">
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#762BDF]/40 text-[#FFC928]">
                 <Users className="h-5 w-5" />
@@ -327,7 +327,7 @@ export function RegisterPage() {
           </section>
 
           {/* Section 3: Team Leader & Teacher Verification */}
-          <section className="glass-card rounded-3xl p-6 sm:p-8">
+          <section className="animate-rise-in glass-card rounded-3xl p-5 [animation-delay:300ms] sm:p-8">
             <div className="flex items-center gap-3 border-b border-white/10 pb-4">
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#00D9FF]/20 text-[#00D9FF]">
                 <CheckCircle2 className="h-5 w-5" />

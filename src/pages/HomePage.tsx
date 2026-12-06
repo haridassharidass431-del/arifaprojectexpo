@@ -2,7 +2,6 @@ import { ArrowRight, MessageCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { CertificatesPrizes } from '../components/home/CertificatesPrizes';
 import { EligibilitySection } from '../components/home/EligibilitySection';
-import { FaqSection } from '../components/home/FaqSection';
 import { HeroSection } from '../components/home/HeroSection';
 import { HighlightsSection } from '../components/home/HighlightsSection';
 import { HowToParticipate } from '../components/home/HowToParticipate';
@@ -26,7 +25,6 @@ export function HomePage() {
 
       <CertificatesPrizes />
       <HowToParticipate />
-      <FaqSection />
 
       {/* Final CTA Strip */}
       <section className="py-14">

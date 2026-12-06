@@ -1,4 +1,4 @@
-import { Calendar, CheckCircle2, MapPin, MessageCircle, Printer, RotateCcw } from 'lucide-react';
+import { Calendar, CheckCircle2, MapPin, MessageCircle, Printer, RotateCcw, Sparkles, Trophy } from 'lucide-react';
 import { buildWhatsAppUrl, COLLEGE_ASSETS } from '../../config/eventConfig';
 import { useEventConfig } from '../../context/EventContext';
 import type { RegistrationSubmissionResult } from '../../types/expo';
@@ -18,6 +18,17 @@ export function RegistrationReceipt({ result, onRegisterAnother }: RegistrationR
 
   return (
     <div className="mx-auto max-w-4xl">
+      <div className="winner-banner animate-winner-reveal relative isolate mb-5 overflow-hidden rounded-3xl border border-[#FFC928]/50 p-5 text-center shadow-xl shadow-[#FFC928]/10 sm:mb-6 sm:p-8">
+        <div className="winner-confetti" aria-hidden="true">
+          {Array.from({ length: 16 }, (_, index) => <span key={index} />)}
+        </div>
+        <Trophy className="winner-trophy mx-auto h-11 w-11 text-[#FFC928] sm:h-14 sm:w-14" aria-hidden="true" />
+        <div className="relative z-10 mt-2 inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-[0.18em] text-[#FFC928]">
+          <Sparkles className="h-4 w-4" aria-hidden="true" /> Team Registered!
+        </div>
+        <h1 className="relative z-10 mt-1 font-display text-2xl font-black text-white sm:text-4xl">You&apos;re in!</h1>
+        <p className="relative z-10 mx-auto mt-1 max-w-lg text-sm text-slate-200 sm:text-base">Good luck, future innovators. Get ready to show your project!</p>
+      </div>
       <div className="no-print mb-6 flex items-center gap-3 rounded-2xl border border-emerald-400/40 bg-emerald-500/15 p-4 text-emerald-200">
         <CheckCircle2 className="h-6 w-6 shrink-0 text-emerald-400" />
         <div>

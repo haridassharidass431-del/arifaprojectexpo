@@ -13,9 +13,14 @@ export function Layout({ children }: { children: ReactNode }) {
   );
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#080D2B] text-white">
+    <div className="relative isolate flex min-h-screen flex-col bg-[#080D2B] text-white">
+      <div className="site-ambient pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
+        <span className="ambient-orb ambient-orb-cyan" />
+        <span className="ambient-orb ambient-orb-purple" />
+        <span className="ambient-orb ambient-orb-gold" />
+      </div>
       <Navbar />
-      <main className="flex-1">{children}</main>
+      <main className="relative z-10 flex-1">{children}</main>
       <Footer />
       <a
         href={whatsappUrl}

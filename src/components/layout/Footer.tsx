@@ -11,7 +11,7 @@ export function Footer() {
   );
 
   return (
-    <footer className="no-print relative border-t border-white/10 bg-[#05081d] pt-14 pb-8">
+    <footer className="no-print relative z-10 border-t border-white/10 bg-[#05081d]/90 pt-14 pb-8 backdrop-blur-sm">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div className="lg:col-span-2">
