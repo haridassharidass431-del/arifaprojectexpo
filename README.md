@@ -2,6 +2,7 @@
 
 **Tagline:** DREAM • INNOVATE • CREATE  
 **Event Date:** 21 January 2027  
+**Registration Deadline:** 20 January 2027  
 **Venue:** Arifa Institute of Technology Campus, Esanoor, Keezhaiyur (PO), Nagapattinam, Tamil Nadu – 609304  
 **Eligible Students:** Classes 10th, 11th & 12th (Individual or Teams up to 3 students)
 

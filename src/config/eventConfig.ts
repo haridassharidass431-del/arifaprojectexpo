@@ -11,7 +11,7 @@ export const APPS_SCRIPT_URL = (import.meta.env.VITE_APPS_SCRIPT_URL ?? '').trim
 export const PUBLIC_SITE_URL = (import.meta.env.VITE_PUBLIC_SITE_URL ?? '').trim();
 export const EVENT_HELP_PHONE = '7339635485';
 export const EVENT_HELP_PHONE_INTERNATIONAL = `91${EVENT_HELP_PHONE}`;
-export const EVENT_REGISTRATION_DEADLINE = '1 January 2027';
+export const EVENT_REGISTRATION_DEADLINE = '20 January 2027';
 
 export const DEFAULT_EVENT_SETTINGS: EventSettings = {
   eventName: 'PROJECT EXPO 2K27',

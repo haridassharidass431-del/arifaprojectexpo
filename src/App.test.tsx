@@ -33,6 +33,7 @@ describe('PROJECT EXPO 2027 route rendering', () => {
     expect(screen.getAllByText(/PROJECT EXPO 2027/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/DREAM • INNOVATE • CREATE/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/21 January 2027/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/20 January 2027/i).length).toBeGreaterThan(0);
     expect(screen.getByRole('link', { name: /Register Now — Free Registration/i })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Explore Events/i })).toBeInTheDocument();
   });

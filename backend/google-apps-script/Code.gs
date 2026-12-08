@@ -72,7 +72,7 @@ var DEFAULT_SETTINGS = {
   collegeName: 'Arifa Institute of Technology',
   venue: 'Arifa Institute of Technology Campus, Block-1 & AIIC Arena',
   address: 'Esanoor, Keezhaiyur (PO), Nagapattinam (DT), Tamil Nadu, South India - 609304',
-  registrationDeadline: '28 December 2026',
+  registrationDeadline: '20 January 2027',
   contactNumber: '+91 99944 45396',
   whatsappNumber: '919994445396',
   email: 'contact@aitech.org.in',
@@ -739,14 +739,12 @@ function handleAdminSaveSettings_(settings) {
   var merged = {
     eventName: String(settings.eventName || DEFAULT_SETTINGS.eventName).trim(),
     tagline: String(settings.tagline || DEFAULT_SETTINGS.tagline).trim(),
-    eventDate: String(settings.eventDate || DEFAULT_SETTINGS.eventDate).trim(),
-    eventIsoDate: String(settings.eventIsoDate || DEFAULT_SETTINGS.eventIsoDate).trim(),
+    eventDate: DEFAULT_SETTINGS.eventDate,
+    eventIsoDate: DEFAULT_SETTINGS.eventIsoDate,
     collegeName: String(settings.collegeName || DEFAULT_SETTINGS.collegeName).trim(),
     venue: String(settings.venue || DEFAULT_SETTINGS.venue).trim(),
     address: String(settings.address || DEFAULT_SETTINGS.address).trim(),
-    registrationDeadline: String(
-      settings.registrationDeadline || DEFAULT_SETTINGS.registrationDeadline,
-    ).trim(),
+    registrationDeadline: DEFAULT_SETTINGS.registrationDeadline,
     contactNumber: String(settings.contactNumber || DEFAULT_SETTINGS.contactNumber).trim(),
     whatsappNumber: String(settings.whatsappNumber || DEFAULT_SETTINGS.whatsappNumber).replace(
       /\D/g,
@@ -843,6 +841,9 @@ function getStoredEventSettings_() {
     if (row[5]) merged.contactNumber = String(row[5]);
     if (row[6]) merged.prizeDetails = String(row[6]);
   }
+  merged.eventDate = DEFAULT_SETTINGS.eventDate;
+  merged.eventIsoDate = DEFAULT_SETTINGS.eventIsoDate;
+  merged.registrationDeadline = DEFAULT_SETTINGS.registrationDeadline;
   return merged;
 }
 

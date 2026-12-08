@@ -1,5 +1,6 @@
 import { Save } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
+import { DEFAULT_EVENT_SETTINGS, EVENT_REGISTRATION_DEADLINE } from '../../config/eventConfig';
 import type { EventSettings } from '../../types/expo';
 
 interface EventSettingsManagerProps {
@@ -9,18 +10,28 @@ interface EventSettingsManagerProps {
 }
 
 export function EventSettingsManager({ settings, saving, onSave }: EventSettingsManagerProps) {
-  const [form, setForm] = useState<EventSettings>(settings);
+  const [form, setForm] = useState<EventSettings>({
+    ...settings,
+    eventDate: DEFAULT_EVENT_SETTINGS.eventDate,
+    eventIsoDate: DEFAULT_EVENT_SETTINGS.eventIsoDate,
+    registrationDeadline: EVENT_REGISTRATION_DEADLINE,
+  });
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
-    void onSave(form);
+    void onSave({
+      ...form,
+      eventDate: DEFAULT_EVENT_SETTINGS.eventDate,
+      eventIsoDate: DEFAULT_EVENT_SETTINGS.eventIsoDate,
+      registrationDeadline: EVENT_REGISTRATION_DEADLINE,
+    });
   };
 
-  const fields: Array<{ key: keyof EventSettings; label: string; fullWidth?: boolean }> = [
+  const fields: Array<{ key: keyof EventSettings; label: string; fullWidth?: boolean; fixed?: boolean }> = [
     { key: 'eventName', label: 'Event Name' },
     { key: 'tagline', label: 'Event Tagline' },
-    { key: 'eventDate', label: 'Display Event Date' },
-    { key: 'registrationDeadline', label: 'Registration Deadline' },
+    { key: 'eventDate', label: 'Display Event Date', fixed: true },
+    { key: 'registrationDeadline', label: 'Registration Deadline', fixed: true },
     { key: 'collegeName', label: 'College Name' },
     { key: 'venue', label: 'Event Venue' },
     { key: 'address', label: 'Campus Address', fullWidth: true },
@@ -38,7 +49,7 @@ export function EventSettingsManager({ settings, saving, onSave }: EventSettings
         <div>
           <h2 className="font-display text-xl font-bold text-white">Manage Event Information</h2>
           <p className="text-xs text-slate-300">
-            Updates the EventSettings sheet and public homepage/contact information.
+            Updates event information. Event date and registration deadline are fixed.
           </p>
         </div>
         <button
@@ -58,8 +69,9 @@ export function EventSettingsManager({ settings, saving, onSave }: EventSettings
             <input
               type="text"
               value={form[field.key]}
+              readOnly={field.fixed}
               onChange={(e) => setForm((prev) => ({ ...prev, [field.key]: e.target.value }))}
-              className="mt-1.5 w-full rounded-xl border border-white/15 bg-[#080D2B]/80 px-4 py-2.5 text-sm text-white outline-none focus:border-[#00D9FF]"
+              className={`mt-1.5 w-full rounded-xl border border-white/15 bg-[#080D2B]/80 px-4 py-2.5 text-sm text-white outline-none focus:border-[#00D9FF] ${field.fixed ? 'cursor-not-allowed opacity-75' : ''}`}
             />
           </div>
         ))}

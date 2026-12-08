@@ -36,7 +36,13 @@ export function EventProvider({ children }: { children: ReactNode }) {
             ...prev,
             ...Object.fromEntries(
               Object.entries(remote.settings).filter(([key, val]) =>
-                key !== 'contactNumber' && key !== 'whatsappNumber' && typeof val === 'string' && val.trim() !== '',
+                key !== 'contactNumber' &&
+                key !== 'whatsappNumber' &&
+                key !== 'eventDate' &&
+                key !== 'eventIsoDate' &&
+                key !== 'registrationDeadline' &&
+                typeof val === 'string' &&
+                val.trim() !== '',
               ),
             ),
             eventName: DEFAULT_EVENT_SETTINGS.eventName,
@@ -69,7 +75,13 @@ export function EventProvider({ children }: { children: ReactNode }) {
             ...prev,
             ...Object.fromEntries(
               Object.entries(remote.settings).filter(([key, val]) =>
-                key !== 'contactNumber' && key !== 'whatsappNumber' && typeof val === 'string' && val.trim() !== '',
+                key !== 'contactNumber' &&
+                key !== 'whatsappNumber' &&
+                key !== 'eventDate' &&
+                key !== 'eventIsoDate' &&
+                key !== 'registrationDeadline' &&
+                typeof val === 'string' &&
+                val.trim() !== '',
               ),
             ),
             eventName: DEFAULT_EVENT_SETTINGS.eventName,
@@ -101,7 +113,13 @@ export function EventProvider({ children }: { children: ReactNode }) {
         syncError,
         refreshConfig,
         setLocalCategories: setCategories,
-        setLocalSettings: setSettings,
+        setLocalSettings: (nextSettings) =>
+          setSettings({
+            ...nextSettings,
+            eventDate: DEFAULT_EVENT_SETTINGS.eventDate,
+            eventIsoDate: DEFAULT_EVENT_SETTINGS.eventIsoDate,
+            registrationDeadline: EVENT_REGISTRATION_DEADLINE,
+          }),
       }}
     >
       {children}
