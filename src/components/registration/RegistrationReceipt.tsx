@@ -44,6 +44,44 @@ export function RegistrationReceipt({ result, onRegisterAnother }: RegistrationR
         </div>
       </div>
 
+      <div className="no-print mb-6 flex flex-col gap-4 rounded-2xl border border-[#FFC928]/30 bg-[#FFC928]/[0.07] p-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="min-w-0">
+          <p className="text-[10px] font-bold tracking-widest text-[#FFC928] uppercase">
+            {t('Unique Registration ID')}
+          </p>
+          <p className="break-all font-mono text-lg font-bold text-white">{result.registrationId}</p>
+        </div>
+        <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
+          <button
+            type="button"
+            onClick={() => window.print()}
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#00D9FF] to-[#1746D2] px-5 py-3 text-sm font-bold text-white shadow-lg transition hover:brightness-110"
+          >
+            <Printer className="h-4 w-4" />
+            {t('Print Registration Receipt')}
+          </button>
+
+          <a
+            href={whatsappHelpUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-emerald-500 px-5 py-3 text-sm font-extrabold text-slate-950 transition hover:bg-emerald-400"
+          >
+            <MessageCircle className="h-4 w-4" />
+            {t('WhatsApp Support')}
+          </a>
+
+          <button
+            type="button"
+            onClick={onRegisterAnother}
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/5 px-4 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
+          >
+            <RotateCcw className="h-4 w-4" />
+            {t('Register Another Team')}
+          </button>
+        </div>
+      </div>
+
       {/* Printable Confirmation Receipt */}
       <div className="print-card glass-card rounded-3xl p-6 sm:p-10">
         <div className="flex flex-col items-start justify-between gap-4 border-b border-white/15 pb-6 sm:flex-row sm:items-center">
@@ -178,39 +216,6 @@ export function RegistrationReceipt({ result, onRegisterAnother }: RegistrationR
           {t('Submitted on:')} {new Date(result.submissionDate).toLocaleString(language === 'ta' ? 'ta-IN' : 'en-IN')} • {t('Address')}:{' '}
           {t(settings.address)}
         </p>
-      </div>
-
-      {/* Receipt Actions */}
-      <div className="no-print mt-6 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap gap-3">
-          <button
-            type="button"
-            onClick={() => window.print()}
-            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#00D9FF] to-[#1746D2] px-5 py-3 text-sm font-bold text-white shadow-lg transition hover:brightness-110"
-          >
-            <Printer className="h-4 w-4" />
-            {t('Print Registration Receipt')}
-          </button>
-
-          <a
-            href={whatsappHelpUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-5 py-3 text-sm font-extrabold text-slate-950 transition hover:bg-emerald-400"
-          >
-            <MessageCircle className="h-4 w-4" />
-            {t('WhatsApp Support')}
-          </a>
-        </div>
-
-        <button
-          type="button"
-          onClick={onRegisterAnother}
-          className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/5 px-4 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
-        >
-          <RotateCcw className="h-4 w-4" />
-          {t('Register Another Team')}
-        </button>
       </div>
     </div>
   );
