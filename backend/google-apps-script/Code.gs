@@ -67,8 +67,8 @@ var PROP_KEYS = {
 var DEFAULT_SETTINGS = {
   eventName: 'PROJECT EXPO 2027',
   tagline: 'DREAM • INNOVATE • CREATE',
-  eventDate: '2 January 2027',
-  eventIsoDate: '2027-01-02T09:00:00+05:30',
+  eventDate: '21 January 2027',
+  eventIsoDate: '2027-01-21T09:00:00+05:30',
   collegeName: 'Arifa Institute of Technology',
   venue: 'Arifa Institute of Technology Campus, Block-1 & AIIC Arena',
   address: 'Esanoor, Keezhaiyur (PO), Nagapattinam (DT), Tamil Nadu, South India - 609304',
