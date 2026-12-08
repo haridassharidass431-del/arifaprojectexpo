@@ -2,19 +2,22 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
 import { EventProvider } from '../../context/EventContext';
+import { LanguageProvider } from '../../context/LanguageContext';
 import { RegisterPage } from '../../pages/RegisterPage';
 
 describe('RegisterPage validation & honest backend warning', () => {
   it('renders registration portal, lets user toggle 1-3 members, and shows validation errors without faking success', async () => {
     render(
       <EventProvider>
-        <MemoryRouter>
-          <RegisterPage />
-        </MemoryRouter>
+        <LanguageProvider>
+          <MemoryRouter>
+            <RegisterPage />
+          </MemoryRouter>
+        </LanguageProvider>
       </EventProvider>,
     );
 
-    expect(screen.getByText(/Team Registration Portal/i)).toBeInTheDocument();
+    expect(screen.getByText('Your Expo Entry')).toBeInTheDocument();
 
     // Switch to 3 students and verify Member 3 fields render
     fireEvent.click(screen.getByRole('button', { name: /3 Students/i }));

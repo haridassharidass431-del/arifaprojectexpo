@@ -1,6 +1,6 @@
 import { Cpu, Lightbulb, Presentation, ShieldCheck, Sparkles, Zap } from 'lucide-react';
 import { COLLEGE_ASSETS } from '../../config/eventConfig';
-import { useEventConfig } from '../../context/EventContext';
+import { useLanguage } from '../../context/LanguageContext';
 
 const HIGHLIGHTS = [
   {
@@ -36,7 +36,7 @@ const HIGHLIGHTS = [
 ];
 
 export function HighlightsSection() {
-  const { settings } = useEventConfig();
+  const { t } = useLanguage();
 
   return (
     <section className="relative py-16 sm:py-20" id="highlights">
@@ -44,15 +44,13 @@ export function HighlightsSection() {
         <div className="grid items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <span className="inline-block rounded-full border border-[#762BDF]/45 bg-[#762BDF]/20 px-4 py-1 text-xs font-bold tracking-widest text-purple-200 uppercase">
-              Event Highlights
+              {t('Event Highlights')}
             </span>
             <h2 className="mt-3 font-display text-3xl font-bold text-white sm:text-4xl">
-              Built for Young Creators to Shine on a Real Engineering Stage
+              {t('Built for Young Creators to Shine on a Real Engineering Stage')}
             </h2>
             <p className="mt-3 text-base leading-relaxed text-slate-300">
-              At <span className="font-semibold text-white">{settings.collegeName}</span>, students step
-              beyond textbooks into live prototyping, technical feedback, and state-of-the-art campus
-              incubation spaces.
+              {t('At Arifa Institute of Technology, students step beyond textbooks into live prototyping, technical feedback, and state-of-the-art campus incubation spaces.')}
             </p>
 
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
@@ -64,9 +62,9 @@ export function HighlightsSection() {
                       <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#1746D2]/40 text-[#00D9FF]">
                         <Icon className="h-4 w-4" />
                       </div>
-                      <h3 className="font-display text-sm font-bold text-white">{item.title}</h3>
+                      <h3 className="font-display text-sm font-bold text-white">{t(item.title)}</h3>
                     </div>
-                    <p className="mt-2 text-xs leading-relaxed text-slate-300">{item.desc}</p>
+                    <p className="mt-2 text-xs leading-relaxed text-slate-300">{t(item.desc)}</p>
                   </div>
                 );
               })}
@@ -77,15 +75,15 @@ export function HighlightsSection() {
             <div className="glass-card overflow-hidden rounded-3xl p-2 sm:col-span-2">
               <img
                 src={COLLEGE_ASSETS.campusAiic}
-                alt="Arifa Innovation and Incubation Council Workspace"
+                alt={t('Arifa Innovation and Incubation Council Workspace')}
                 className="h-56 w-full rounded-2xl object-cover sm:h-64"
               />
               <div className="px-3 py-2.5">
                 <p className="font-display text-sm font-bold text-[#00D9FF]">
-                  Arifa Innovation &amp; Incubation Council (AIIC)
+                  {t('Arifa Innovation & Incubation Council (AIIC)')}
                 </p>
                 <p className="text-xs text-slate-300">
-                  Dedicated collaborative studio &amp; innovation ecosystem on campus
+                  {t('Dedicated collaborative studio & innovation ecosystem on campus')}
                 </p>
               </div>
             </div>
@@ -93,24 +91,24 @@ export function HighlightsSection() {
             <div className="glass-card overflow-hidden rounded-3xl p-2">
               <img
                 src={COLLEGE_ASSETS.campusEvents}
-                alt="Arifa Institute of Technology Campus Cultural and Technical Events"
+                alt={t('Arifa Institute of Technology Campus Cultural and Technical Events')}
                 className="h-44 w-full rounded-2xl object-cover"
               />
               <div className="px-3 py-2">
-                <p className="font-display text-xs font-bold text-white">Vibrant Campus Stage</p>
-                <p className="text-[11px] text-slate-300">Awards, student recognition &amp; showcases</p>
+                <p className="font-display text-xs font-bold text-white">{t('Vibrant Campus Stage')}</p>
+                <p className="text-[11px] text-slate-300">{t('Awards, student recognition & showcases')}</p>
               </div>
             </div>
 
             <div className="glass-card overflow-hidden rounded-3xl p-2">
               <img
                 src={COLLEGE_ASSETS.campusMain}
-                alt="Arifa Institute of Technology Block 1"
+                alt={t('Arifa Institute of Technology Block 1')}
                 className="h-44 w-full rounded-2xl object-cover"
               />
               <div className="px-3 py-2">
-                <p className="font-display text-xs font-bold text-white">Block-1 Main Arena</p>
-                <p className="text-[11px] text-slate-300">Esanoor, Nagapattinam Campus</p>
+                <p className="font-display text-xs font-bold text-white">{t('Block-1 Main Arena')}</p>
+                <p className="text-[11px] text-slate-300">                {t('Esanoor')}, {t('Nagapattinam')} {t('Campus')}</p>
               </div>
             </div>
           </div>

@@ -88,11 +88,13 @@ export function validateRegistrationForm(
     errors.teamLeaderIndex = 'Please select a valid Team Leader from your members.';
   }
 
-  if (!form.teacherName.trim() || form.teacherName.trim().length < 2) {
-    errors.teacherName = 'Mentor / Teacher name is required.';
-  }
-  if (!isValidIndianPhone(form.teacherPhone)) {
-    errors.teacherPhone = 'Enter a valid 10-digit Indian mobile number for the Teacher.';
+  if (form.teacherName.trim() || form.teacherPhone.trim()) {
+    if (form.teacherName.trim().length < 2) {
+      errors.teacherName = 'Mentor / Teacher name is required when mentor details are provided.';
+    }
+    if (!isValidIndianPhone(form.teacherPhone)) {
+      errors.teacherPhone = 'Enter a valid 10-digit Indian mobile number for the Teacher.';
+    }
   }
   if (!form.district.trim()) {
     errors.district = 'School district is required.';

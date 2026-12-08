@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useLanguage } from '../../context/LanguageContext';
 
 interface TimeParts {
   days: number;
@@ -24,6 +25,7 @@ function calculateRemaining(targetIso: string): TimeParts {
 }
 
 export function CountdownTimer({ targetIso }: { targetIso: string }) {
+  const { t } = useLanguage();
   const [time, setTime] = useState<TimeParts>(() => calculateRemaining(targetIso));
 
   useEffect(() => {
@@ -36,7 +38,7 @@ export function CountdownTimer({ targetIso }: { targetIso: string }) {
   if (time.isStarted) {
     return (
       <div className="inline-flex items-center gap-2 rounded-2xl border border-[#00D9FF]/40 bg-[#00D9FF]/15 px-5 py-3 font-mono text-sm font-bold text-[#00D9FF]">
-        PROJECT EXPO 2K27 IS LIVE!
+        {t('PROJECT EXPO 2K27 IS LIVE!')}
       </div>
     );
   }
@@ -49,7 +51,7 @@ export function CountdownTimer({ targetIso }: { targetIso: string }) {
   ];
 
   return (
-    <div className="grid grid-cols-4 gap-2.5 sm:gap-3.5" aria-label="Event countdown timer">
+    <div className="grid grid-cols-4 gap-2.5 sm:gap-3.5" aria-label={t('Event countdown timer')}>
       {units.map((unit) => (
         <div
           key={unit.label}
@@ -59,7 +61,7 @@ export function CountdownTimer({ targetIso }: { targetIso: string }) {
             {String(unit.value).padStart(2, '0')}
           </span>
           <span className="mt-1 text-[10px] font-bold tracking-widest text-[#00D9FF] uppercase sm:text-xs">
-            {unit.label}
+            {t(unit.label)}
           </span>
         </div>
       ))}

@@ -357,7 +357,7 @@ function handleRegisterTeam_(payload) {
           'DUPLICATE_TEAM',
         );
       }
-      if (existingTitle === normTitle && existingTeacherPhone === teacherPhone) {
+      if (teacherPhone && existingTitle === normTitle && existingTeacherPhone === teacherPhone) {
         return jsonError_(
           'This Project Title is already registered under the same Teacher Phone.',
           'DUPLICATE_PROJECT',
@@ -458,11 +458,13 @@ function validateRegistrationPayload_(payload, validCategoryNames) {
   if ([1, 2, 3].indexOf(memberCount) === -1 || members.length !== memberCount) {
     return { valid: false, error: 'Team must contain between 1 and 3 members.' };
   }
-  if (!teacherName || teacherName.length < 2) {
-    return { valid: false, error: 'Guiding Teacher Name is required.' };
-  }
-  if (!/^[6-9]\d{9}$/.test(teacherPhone)) {
-    return { valid: false, error: 'Teacher Phone must be a valid 10-digit Indian mobile number.' };
+  if (teacherName || teacherPhone) {
+    if (teacherName.length < 2) {
+      return { valid: false, error: 'Guiding Teacher Name is required when mentor details are provided.' };
+    }
+    if (!/^[6-9]\d{9}$/.test(teacherPhone)) {
+      return { valid: false, error: 'Teacher Phone must be a valid 10-digit Indian mobile number.' };
+    }
   }
   if (!district) {
     return { valid: false, error: 'School District is required.' };

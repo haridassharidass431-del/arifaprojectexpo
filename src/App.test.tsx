@@ -1,6 +1,6 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { Layout } from './components/layout/Layout';
 import { EventProvider } from './context/EventContext';
 import { AdminPage } from './pages/AdminPage';
@@ -8,6 +8,16 @@ import { ContactPage } from './pages/ContactPage';
 import { EventsPage } from './pages/EventsPage';
 import { HomePage } from './pages/HomePage';
 import { PromoBannersPage } from './pages/PromoBannersPage';
+
+beforeEach(() => {
+  window.localStorage.removeItem('arifa-project-expo-language');
+  document.documentElement.lang = 'en';
+});
+
+afterEach(() => {
+  window.localStorage.removeItem('arifa-project-expo-language');
+  document.documentElement.lang = 'en';
+});
 
 function renderRoute(initialEntry: string) {
   return render(
@@ -28,6 +38,19 @@ function renderRoute(initialEntry: string) {
 }
 
 describe('PROJECT EXPO 2027 route rendering', () => {
+  it('switches shared public pages to Tamil and keeps the language across navigation', async () => {
+    renderRoute('/');
+
+    fireEvent.click(screen.getAllByRole('button', { name: 'தமிழ்' })[0]);
+
+    expect(await screen.findByText('எப்படிச் சேர்வது')).toBeInTheDocument();
+    await waitFor(() => expect(document.documentElement).toHaveAttribute('lang', 'ta'));
+    expect(window.localStorage.getItem('arifa-project-expo-language')).toBe('ta');
+
+    fireEvent.click(screen.getByRole('link', { name: 'நிகழ்வுகள்' }));
+    expect(await screen.findByText('திறந்த திட்டம் மற்றும் செயல்பாட்டுக் கண்காட்சி')).toBeInTheDocument();
+  });
+
   it('renders HomePage with official branding, event date, and CTAs', () => {
     renderRoute('/');
     expect(screen.getAllByText(/PROJECT EXPO 2027/i).length).toBeGreaterThan(0);

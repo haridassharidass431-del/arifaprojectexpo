@@ -194,6 +194,7 @@
     transition-duration: 0.01ms !important;
   }
   .animate-prize-pop, .ambient-orb { animation: none !important; }
+  .logo-spin-once, .touch-ripple, .touch-jiggle { animation: none !important; }
 }
 
 .bg-cyber-grid {
@@ -220,6 +221,147 @@
   transform: translateY(-4px);
   border-color: rgba(0, 217, 255, 0.45);
   box-shadow: 0 22px 54px rgba(0, 217, 255, 0.14);
+}
+
+.cursor-effects {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.cursor-effects.is-visible {
+  opacity: 1;
+}
+
+.cursor-effects.is-text-entry {
+  opacity: 0;
+}
+
+.cursor-ring,
+.cursor-dot {
+  position: fixed;
+  left: var(--cursor-x, -40px);
+  top: var(--cursor-y, -40px);
+  display: block;
+  border-radius: 9999px;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+.cursor-ring {
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(0, 217, 255, 0.75);
+  background: rgba(0, 217, 255, 0.06);
+  box-shadow: 0 0 18px rgba(0, 217, 255, 0.2);
+  transition:
+    left 110ms ease-out,
+    top 110ms ease-out,
+    width 180ms ease,
+    height 180ms ease,
+    border-color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  background: #ffc928;
+  box-shadow: 0 0 12px rgba(255, 201, 40, 0.8);
+}
+
+.cursor-effects.is-interactive .cursor-ring {
+  width: 46px;
+  height: 46px;
+  border-color: rgba(255, 201, 40, 0.9);
+  background: rgba(255, 201, 40, 0.08);
+  box-shadow: 0 0 22px rgba(255, 201, 40, 0.2);
+}
+
+.cursor-effects.is-interactive .cursor-dot {
+  opacity: 0;
+}
+
+.brand-logo-img,
+.group-logo-img {
+  transform-origin: center;
+}
+
+.logo-spin-once {
+  animation: logoSpin 720ms cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+.touch-feedback {
+  position: fixed;
+  inset: 0;
+  z-index: 101;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.touch-ripple {
+  position: fixed;
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(0, 217, 255, 0.85);
+  border-radius: 9999px;
+  background: rgba(0, 217, 255, 0.12);
+  box-shadow: 0 0 18px rgba(0, 217, 255, 0.45);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  animation: touchRipple 620ms ease-out forwards;
+}
+
+.touch-jiggle {
+  animation: touchJiggle 380ms ease-out;
+}
+
+@keyframes logoSpin {
+  0% { transform: rotate(0) scale(1); }
+  45% { transform: rotate(200deg) scale(1.12); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+@keyframes touchRipple {
+  0% { opacity: 0.9; transform: translate(-50%, -50%) scale(0.35); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(3.2); }
+}
+
+@keyframes touchJiggle {
+  0%, 100% { transform: scale(1) rotate(0); }
+  35% { transform: scale(0.94) rotate(-1.5deg); }
+  70% { transform: scale(1.03) rotate(1deg); }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .brand-logo-link:hover .brand-logo-img {
+    animation: logoSpin 720ms cubic-bezier(0.2, 0.75, 0.25, 1);
+  }
+
+  .group-logo-button:hover .group-logo-img {
+    animation: logoSpin 720ms cubic-bezier(0.2, 0.75, 0.25, 1);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  body.has-animated-cursor,
+  body.has-animated-cursor a,
+  body.has-animated-cursor button,
+  body.has-animated-cursor select,
+  body.has-animated-cursor summary,
+  body.has-animated-cursor [role='button'] {
+    cursor: none;
+  }
+
+  body.has-animated-cursor input,
+  body.has-animated-cursor textarea,
+  body.has-animated-cursor [contenteditable='true'] {
+    cursor: text;
+  }
 }
 
 @media print {

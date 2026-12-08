@@ -1,5 +1,6 @@
 import { ChevronDown } from 'lucide-react';
 import { useState } from 'react';
+import { useLanguage } from '../../context/LanguageContext';
 
 export interface FaqItem {
   question: string;
@@ -28,9 +29,9 @@ const EXPO_FAQS: FaqItem[] = [
       'The six categories currently displayed (Science Projects, AI & ML, Robotics & Automation, IoT & Smart Devices, Software & Web Apps, and Innovative Engineering) are proposed tracks and may be refined or expanded by the organizing committee.',
   },
   {
-    question: 'Is a teacher mentor required for registration?',
+    question: 'Is a teacher mentor compulsory?',
     answer:
-      'Yes, each team must enter the name and valid mobile number of a guiding teacher/faculty member from their school so our coordinator team can verify school participation.',
+      'No. A teacher mentor is optional. Teams may bring one if they wish, but registration is accepted without mentor details.',
   },
   {
     question: 'What should teams bring on Event Day (21 January 2027)?',
@@ -41,16 +42,17 @@ const EXPO_FAQS: FaqItem[] = [
 
 export function FaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const { t } = useLanguage();
 
   return (
     <section className="relative py-16 sm:py-20" id="faq">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <div className="text-center">
           <span className="inline-block rounded-full border border-[#00D9FF]/30 bg-[#00D9FF]/10 px-4 py-1 text-xs font-bold tracking-widest text-[#00D9FF] uppercase">
-            Questions &amp; Answers
+            {t('Questions & Answers')}
           </span>
           <h2 className="mt-3 font-display text-3xl font-bold text-white sm:text-4xl">
-            Frequently Asked Questions
+            {t('Frequently Asked Questions')}
           </h2>
         </div>
 
@@ -66,7 +68,7 @@ export function FaqSection() {
                   className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition hover:bg-white/5"
                 >
                   <span className="font-display text-base font-semibold text-white">
-                    {faq.question}
+                    {t(faq.question)}
                   </span>
                   <ChevronDown
                     className={`h-5 w-5 shrink-0 text-[#00D9FF] transition-transform duration-200 ${
@@ -76,7 +78,7 @@ export function FaqSection() {
                 </button>
                 {isOpen && (
                   <div className="border-t border-white/10 px-5 py-4 text-sm leading-relaxed text-slate-300">
-                    {faq.answer}
+                    {t(faq.answer)}
                   </div>
                 )}
               </div>

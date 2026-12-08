@@ -69,6 +69,19 @@ describe('validation utilities', () => {
     expect(errors).toEqual({});
   });
 
+  it('allows registration without optional mentor details', () => {
+    const form = buildValidForm();
+    form.teacherName = '';
+    form.teacherPhone = '';
+    expect(validateRegistrationForm(form, CATEGORIES)).toEqual({});
+  });
+
+  it('validates mentor details when they are provided', () => {
+    const form = buildValidForm();
+    form.teacherPhone = '';
+    expect(validateRegistrationForm(form, CATEGORIES).teacherPhone).toBeDefined();
+  });
+
   it('rejects duplicate phone numbers across team members', () => {
     const form = buildValidForm();
     form.members[1].phone = '9876543210';
