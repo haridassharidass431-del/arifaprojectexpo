@@ -20,7 +20,7 @@ const EXPO_FAQS: FaqItem[] = [
   {
     question: 'Will every participant receive a certificate?',
     answer:
-      'Yes. Every eligible participating student who exhibits their project at the campus on 2 January 2027 will receive an official Participation Certificate.',
+      'Yes. Every eligible participating student who exhibits their project at the campus on 21 January 2027 will receive an official Participation Certificate.',
   },
   {
     question: 'Are the listed event categories final?',
@@ -33,7 +33,7 @@ const EXPO_FAQS: FaqItem[] = [
       'Yes, each team must enter the name and valid mobile number of a guiding teacher/faculty member from their school so our coordinator team can verify school participation.',
   },
   {
-    question: 'What should teams bring on Event Day (2 January 2027)?',
+    question: 'What should teams bring on Event Day (21 January 2027)?',
     answer:
       'Bring your printed Registration Receipt (with Registration ID), valid School ID cards for all team members, your project prototype/laptop, and any required extension cords or backup batteries.',
   },

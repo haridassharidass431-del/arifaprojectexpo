@@ -23,7 +23,7 @@ const STEPS = [
   {
     step: '04',
     icon: Rocket,
-    title: 'Showcase on 2 January 2027',
+    title: 'Showcase on 21 January 2027',
     desc: 'Arrive at Arifa Institute of Technology Campus with your project, school ID card, and registration receipt.',
   },
 ];

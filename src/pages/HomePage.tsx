@@ -36,6 +36,7 @@ export function HomePage() {
             <p className="mx-auto mt-3 max-w-2xl text-sm text-slate-200 sm:text-base">
               Register your team of 1 to 3 students from Classes 10, 11, or 12 before{' '}
               <span className="font-bold text-[#FFC928]">{settings.registrationDeadline}</span>.
+              {' '}Registration is free.
             </p>
             <div className="mt-7 flex flex-col justify-center gap-3.5 sm:flex-row">
               <Link

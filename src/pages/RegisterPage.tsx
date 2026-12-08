@@ -176,6 +176,7 @@ export function RegisterPage() {
             <span className="font-semibold text-[#00D9FF]">{settings.eventDate}</span> at{' '}
             {settings.collegeName}, Nagapattinam.
           </p>
+          <p className="mt-2 text-sm font-bold text-[#FFC928]">Registration is completely free — no registration fee.</p>
         </div>
 
         {!backendReady && (

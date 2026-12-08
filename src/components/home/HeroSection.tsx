@@ -30,6 +30,10 @@ export function HeroSection() {
               </span>
             </h1>
 
+            <p className="mt-3 font-display text-base font-bold tracking-wide text-white sm:text-lg">
+              Welcome Students — Arifa Project Expo 2K27
+            </p>
+
             <p className="mt-4 font-display text-lg font-bold tracking-[0.22em] text-[#FFC928] uppercase sm:text-xl">
               {settings.tagline}
             </p>
@@ -101,7 +105,7 @@ export function HeroSection() {
                 to="/register"
                 className="inline-flex min-h-[54px] items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-[#FFC928] via-[#ffd754] to-[#ffb300] px-7 py-3.5 text-base font-extrabold text-[#080D2B] shadow-xl shadow-[#FFC928]/30 transition-all hover:scale-[1.03] hover:shadow-[#FFC928]/50 active:scale-[0.98]"
               >
-                <span>Register Now — Free Entry</span>
+                <span>Register Now — Free Registration</span>
                 <ArrowRight className="h-5 w-5" />
               </Link>
 

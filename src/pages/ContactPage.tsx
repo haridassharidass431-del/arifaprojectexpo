@@ -165,7 +165,7 @@ export function ContactPage() {
                 'Multiple teams from the same school are welcome across any of the proposed categories.',
                 'Assign a guiding teacher mentor whose name and phone number are entered in the registration portal.',
                 'Ensure each team saves or prints their Registration Receipt containing their unique Registration ID.',
-                'Students must carry their School ID card and Registration Receipt when reporting at campus on 2 January 2027.',
+                'Students must carry their School ID card and Registration Receipt when reporting at campus on 21 January 2027.',
                 'All eligible participating students will receive official Participation Certificates, and top teams win Cash Prizes.',
               ].map((line) => (
                 <li key={line} className="flex items-start gap-2.5">
