@@ -387,7 +387,8 @@ function handleRegisterTeam_(payload) {
       }
     }
 
-    var registrationId = generateUniqueRegistrationId_(regRows);
+    var registrationToken = generateNextRegistrationToken_(regRows);
+    var registrationId = registrationToken.registrationId;
     var submissionDate = new Date().toISOString();
     var status = 'Pending';
 
@@ -420,6 +421,7 @@ function handleRegisterTeam_(payload) {
 
     return jsonOk_({
       registrationId: registrationId,
+      tokenNumber: registrationToken.tokenNumber,
       submissionDate: submissionDate,
       teamName: validated.data.teamName,
       projectTitle: validated.data.projectTitle,
@@ -901,21 +903,38 @@ function getStoredEventSettings_() {
   return merged;
 }
 
-function generateUniqueRegistrationId_(existingRows) {
+function generateNextRegistrationToken_(existingRows) {
   var existing = {};
+  var highestSequence = 0;
+  var tokenPrefix = 'AIT-EXPO27-T';
+
   for (var i = 1; i < existingRows.length; i++) {
-    existing[String(existingRows[i][0] || '')] = true;
-  }
-  var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-  for (var attempt = 0; attempt < 25; attempt++) {
-    var code = '';
-    for (var k = 0; k < 5; k++) {
-      code += chars.charAt(Math.floor(Math.random() * chars.length));
+    var existingId = String(existingRows[i][0] || '').trim();
+    if (!existingId) continue;
+
+    existing[existingId] = true;
+    var match = /^AIT-EXPO27-T(\d+)$/.exec(existingId);
+    if (match) {
+      highestSequence = Math.max(highestSequence, Number(match[1]));
     }
-    var candidate = 'AIT-EXPO27-' + code;
-    if (!existing[candidate]) return candidate;
   }
-  return 'AIT-EXPO27-' + Date.now().toString(36).toUpperCase();
+
+  var sequence = highestSequence + 1;
+  while (true) {
+    var tokenNumber = String(sequence);
+    while (tokenNumber.length < 3) {
+      tokenNumber = '0' + tokenNumber;
+    }
+
+    var registrationId = tokenPrefix + tokenNumber;
+    if (!existing[registrationId]) {
+      return {
+        registrationId: registrationId,
+        tokenNumber: tokenNumber,
+      };
+    }
+    sequence++;
+  }
 }
 
 function normalizePhone_(raw) {

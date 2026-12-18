@@ -47,9 +47,9 @@ export function RegistrationReceipt({ result, onRegisterAnother }: RegistrationR
       <div className="no-print mb-6 flex flex-col gap-4 rounded-2xl border border-[#FFC928]/30 bg-[#FFC928]/[0.07] p-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0">
           <p className="text-[10px] font-bold tracking-widest text-[#FFC928] uppercase">
-            {t('Unique Registration ID')}
+            {t('Registration Token Number')}
           </p>
-          <p className="break-all font-mono text-lg font-bold text-white">{result.registrationId}</p>
+          <p className="break-all font-mono text-lg font-bold text-white">{result.tokenNumber}</p>
         </div>
         <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
           <button
@@ -101,9 +101,9 @@ export function RegistrationReceipt({ result, onRegisterAnother }: RegistrationR
 
           <div className="rounded-2xl border border-[#FFC928]/45 bg-[#FFC928]/15 px-4 py-2.5 text-left sm:text-right">
             <p className="text-[10px] font-bold tracking-widest text-[#FFC928] uppercase">
-              {t('Unique Registration ID')}
+              {t('Registration Token Number')}
             </p>
-            <p className="font-mono text-xl font-bold text-white">{result.registrationId}</p>
+            <p className="font-mono text-xl font-bold text-white">{result.tokenNumber}</p>
           </div>
         </div>
 

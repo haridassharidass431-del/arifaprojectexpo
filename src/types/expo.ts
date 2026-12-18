@@ -53,6 +53,7 @@ export interface RegistrationFormInput {
 
 export interface RegistrationSubmissionResult {
   registrationId: string;
+  tokenNumber: string;
   studentIds?: string[];
   message?: string;
   submissionDate: string;

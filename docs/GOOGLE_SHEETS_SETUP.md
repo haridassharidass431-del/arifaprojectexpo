@@ -22,6 +22,8 @@ Follow these steps to connect **PROJECT EXPO 2027** to a private Google Sheet da
    - **`TeamMembers`** (`Registration ID`, `Student Name`, `Class`, `School Name`, `Phone`, `Email`)
    - **`EventSettings`** (`Event Name`, `Event Date`, `College Name`, `Venue`, `Registration Deadline`, `Contact Number`, `Prize Details`)
 
+Registration tokens are issued sequentially as `001`, `002`, `003`, and stored with the registration ID (`AIT-EXPO27-T001`, etc.) in the existing `Registration ID` column. The Apps Script serializes registration writes and finds the next number from existing IDs, not sheet row numbers. An empty registration sheet starts at `001`; keep real registration rows intact so issued token numbers are not reused. No extra columns or sheets are required.
+
 ## Step 4: Configure Admin Credentials Securely (No Hardcoded Passwords)
 See [`ADMIN_SETUP.md`](./ADMIN_SETUP.md) to set your hashed Admin password in Apps Script **Script Properties** before deploying.
 

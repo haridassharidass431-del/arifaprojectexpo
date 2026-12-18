@@ -40,6 +40,7 @@ describe('submitTeamRegistration', () => {
         ok: true,
         data: {
           registrationId: 'AIT-TEST-123',
+          tokenNumber: '001',
           submissionDate: '2026-12-18T12:00:00.000Z',
           status: 'Pending',
         },
@@ -77,6 +78,7 @@ describe('submitTeamRegistration', () => {
     });
     expect(request.headers).toEqual({ 'Content-Type': 'text/plain;charset=utf-8' });
     expect(result.registrationId).toBe('AIT-TEST-123');
+    expect(result.tokenNumber).toBe('001');
   });
 
   it('rejects an Apps Script error envelope instead of treating it as success', async () => {

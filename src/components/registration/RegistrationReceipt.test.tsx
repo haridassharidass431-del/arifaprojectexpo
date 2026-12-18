@@ -7,6 +7,7 @@ import type { RegistrationSubmissionResult } from '../../types/expo';
 
 const result: RegistrationSubmissionResult = {
   registrationId: 'EXPO-2027-001',
+  tokenNumber: '001',
   submissionDate: '2027-01-01T10:00:00.000Z',
   teamName: 'Test Team',
   projectTitle: 'Clean Water Model',
@@ -40,11 +41,13 @@ describe('RegistrationReceipt', () => {
       </EventProvider>,
     );
 
-    const token = screen.getAllByText('EXPO-2027-001')[0];
+    const token = screen.getAllByText('001')[0];
+    const tokenLabels = screen.getAllByText('Registration Token Number');
     const printButton = screen.getByRole('button', { name: 'Print Registration Receipt' });
     const receiptDetails = screen.getByText('Team & Project Information');
 
     expect(screen.getByText('Successful')).toBeInTheDocument();
+    expect(tokenLabels).toHaveLength(2);
     expect(token.compareDocumentPosition(printButton) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(printButton.compareDocumentPosition(receiptDetails) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });

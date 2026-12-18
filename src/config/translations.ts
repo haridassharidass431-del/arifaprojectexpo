@@ -235,6 +235,7 @@ export const TAMIL_TRANSLATIONS: Record<string, string> = {
   'Category': 'பிரிவு',
   'Registration Status': 'பதிவு நிலை',
   'Successful': 'வெற்றிகரமாக முடிந்தது',
+  'Registration Token Number': 'பதிவு டோக்கன் எண்',
   'School & Mentor Information': 'பள்ளி & வழிகாட்டி விவரங்கள்',
   'School & Optional Mentor Information': 'பள்ளி & விருப்ப வழிகாட்டி விவரங்கள்',
   'Primary School': 'முதன்மைப் பள்ளி',

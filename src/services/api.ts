@@ -103,6 +103,7 @@ export async function fetchPublicConfig(): Promise<PublicConfigPayload | null> {
 
 interface SubmitRegistrationResponse {
   registrationId?: string;
+  tokenNumber?: string;
   submissionDate?: string;
   status?: RegistrationStatus;
 }
@@ -194,6 +195,7 @@ export async function submitTeamRegistration(
 
   return {
     registrationId: registration.registrationId,
+    tokenNumber: registration.tokenNumber || registration.registrationId,
     submissionDate: registration.submissionDate || new Date().toISOString(),
     teamName: form.teamName.trim(),
     projectTitle: form.projectTitle.trim(),
