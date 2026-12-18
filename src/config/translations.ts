@@ -216,6 +216,8 @@ export const TAMIL_TRANSLATIONS: Record<string, string> = {
   'Class (10, 11 or 12 only)': 'வகுப்பு (10, 11 அல்லது 12 மட்டும்)',
   'School Name': 'பள்ளி பெயர்',
   'Mobile Number (India)': 'கைபேசி எண் (இந்தியா)',
+  'Team Leader mobile number is required.': 'அணித் தலைவரின் கைபேசி எண் கட்டாயம்.',
+  'Each provided mobile number must be unique.': 'வழங்கப்படும் கைபேசி எண்கள் ஒவ்வொன்றும் தனித்துவமாக இருக்க வேண்டும்.',
   'Email Address': 'மின்னஞ்சல் முகவரி',
   '(Optional)': '(விருப்பம்)',
   'Select Class': 'வகுப்பைத் தேர்ந்தெடுக்கவும்',

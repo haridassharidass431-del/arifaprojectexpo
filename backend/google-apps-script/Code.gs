@@ -331,7 +331,10 @@ function handleRegisterTeam_(payload) {
       return c.name;
     });
 
-    var validated = validateRegistrationPayload_(payload, validCategoryNames);
+    var validated = validateRegistrationPayload_(
+      normalizeRegistrationPayload_(payload),
+      validCategoryNames,
+    );
     if (!validated.valid) {
       return jsonError_(validated.error, 'VALIDATION_ERROR');
     }
@@ -367,7 +370,9 @@ function handleRegisterTeam_(payload) {
 
     var memberPhonesSet = {};
     validated.data.members.forEach(function (m) {
-      memberPhonesSet[m.phone] = true;
+      if (m.phone) {
+        memberPhonesSet[m.phone] = true;
+      }
     });
 
     for (var j = 1; j < memRows.length; j++) {
@@ -434,6 +439,44 @@ function handleRegisterTeam_(payload) {
   }
 }
 
+function normalizeRegistrationPayload_(payload) {
+  var source = payload || {};
+  var leaderIndex = source.teamLeaderIndex;
+  if (source.Team_Leader !== undefined) {
+    var leaderMatch = /^Member\s+([1-3])$/i.exec(String(source.Team_Leader).trim());
+    leaderIndex = leaderMatch ? Number(leaderMatch[1]) - 1 : -1;
+  }
+
+  var sourceMembers = Array.isArray(source.Members)
+    ? source.Members
+    : Array.isArray(source.members)
+      ? source.members
+      : [];
+
+  return {
+    teamName: source.Team_Name || source.teamName || '',
+    projectTitle: source.Project_Title || source.projectTitle || '',
+    category: source.Category || source.category || '',
+    projectDescription: source.Project_Description || source.projectDescription || '',
+    memberCount: source.Team_Size !== undefined ? source.Team_Size : source.memberCount,
+    teamLeaderIndex: leaderIndex,
+    teacherName: source.Guiding_Teacher_Name || source.teacherName || '',
+    teacherPhone: source.Teacher_Mobile_Number || source.teacherPhone || '',
+    district: source.School_District || source.district || '',
+    schoolVillage: source.School_Village_Name || source.schoolVillage || '',
+    members: sourceMembers.map(function (member) {
+      var sourceMember = member || {};
+      return {
+        fullName: sourceMember.Full_Name || sourceMember.fullName || '',
+        studentClass: sourceMember.Class || sourceMember.studentClass || '',
+        schoolName: sourceMember.School_Name || sourceMember.schoolName || '',
+        phone: sourceMember.Student_Mobile || sourceMember.phone || '',
+        email: sourceMember.Email || sourceMember.email || '',
+      };
+    }),
+  };
+}
+
 function validateRegistrationPayload_(payload, validCategoryNames) {
   var teamName = String(payload.teamName || '').trim();
   var projectTitle = String(payload.projectTitle || '').trim();
@@ -444,6 +487,7 @@ function validateRegistrationPayload_(payload, validCategoryNames) {
   var teacherName = String(payload.teacherName || '').trim();
   var teacherPhone = normalizePhone_(String(payload.teacherPhone || ''));
   var district = String(payload.district || '').trim();
+  var schoolVillage = String(payload.schoolVillage || '').trim();
   var members = Array.isArray(payload.members) ? payload.members : [];
 
   if (teamName.length < 2) {
@@ -469,6 +513,9 @@ function validateRegistrationPayload_(payload, validCategoryNames) {
   if (!district) {
     return { valid: false, error: 'School District is required.' };
   }
+  if (!schoolVillage) {
+    return { valid: false, error: 'School village name is required.' };
+  }
 
   var cleanMembers = [];
   var seenPhones = {};
@@ -489,16 +536,21 @@ function validateRegistrationPayload_(payload, validCategoryNames) {
     if (schoolName.length < 3) {
       return { valid: false, error: 'Member ' + (i + 1) + ' School Name is required.' };
     }
-    if (!/^[6-9]\d{9}$/.test(phone)) {
+    if (i === teamLeaderIndex && !phone) {
+      return { valid: false, error: 'Team Leader mobile number is required.' };
+    }
+    if (phone && !/^[6-9]\d{9}$/.test(phone)) {
       return {
         valid: false,
         error: 'Member ' + (i + 1) + ' must have a valid 10-digit Indian mobile number.',
       };
     }
-    if (seenPhones[phone]) {
+    if (phone && seenPhones[phone]) {
       return { valid: false, error: 'Duplicate phone numbers within the same team are not allowed.' };
     }
-    seenPhones[phone] = true;
+    if (phone) {
+      seenPhones[phone] = true;
+    }
 
     if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return { valid: false, error: 'Member ' + (i + 1) + ' email format is invalid.' };
@@ -912,6 +964,6 @@ function jsonOk_(data) {
 
 function jsonError_(message, code) {
   return ContentService.createTextOutput(
-    JSON.stringify({ ok: false, error: message, code: code || 'ERROR' }),
+    JSON.stringify({ ok: false, message: message }),
   ).setMimeType(ContentService.MimeType.JSON);
 }

@@ -121,7 +121,12 @@ export function StudentMemberFields({
 
         <div>
           <label htmlFor={`${prefix}-phone`} className="block text-xs font-semibold text-slate-200">
-            {t('Mobile Number (India)')} <span className="text-rose-400">*</span>
+            {t('Mobile Number (India)')}{' '}
+            {isLeader ? (
+              <span className="text-rose-400">*</span>
+            ) : (
+              <span className="text-slate-400">({t('Optional')})</span>
+            )}
           </label>
           <input
             id={`${prefix}-phone`}

@@ -68,11 +68,14 @@ export function validateRegistrationForm(
       errors[`${prefix}.schoolName`] = `Member ${idx + 1} school name is required.`;
     }
     const cleanPhone = normalizeIndianPhone(member.phone);
-    if (!isValidIndianPhone(member.phone)) {
+    const isTeamLeader = idx === form.teamLeaderIndex;
+    if (isTeamLeader && !member.phone.trim()) {
+      errors[`${prefix}.phone`] = 'Team Leader mobile number is required.';
+    } else if (member.phone.trim() && !isValidIndianPhone(member.phone)) {
       errors[`${prefix}.phone`] = 'Enter a valid 10-digit Indian mobile number (starts with 6–9).';
-    } else if (seenPhones.has(cleanPhone)) {
-      errors[`${prefix}.phone`] = 'Each team member must have a unique mobile number.';
-    } else {
+    } else if (member.phone.trim() && seenPhones.has(cleanPhone)) {
+      errors[`${prefix}.phone`] = 'Each provided mobile number must be unique.';
+    } else if (member.phone.trim()) {
       seenPhones.add(cleanPhone);
     }
     if (member.email.trim() && !EMAIL_REGEX.test(member.email.trim())) {

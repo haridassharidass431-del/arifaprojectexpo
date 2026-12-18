@@ -26,6 +26,9 @@ Follow these steps to connect **PROJECT EXPO 2027** to a private Google Sheet da
 See [`ADMIN_SETUP.md`](./ADMIN_SETUP.md) to set your hashed Admin password in Apps Script **Script Properties** before deploying.
 
 ## Step 5: Deploy as a Web App
+For an existing Apps Script project and Web App URL, **do not create a new deployment**. In Apps Script, open **Deploy → Manage deployments**, edit the existing Web App deployment, select **Version: New version**, and click **Deploy**. This keeps the current `/exec` URL.
+
+For a first-time deployment only:
 1. In Apps Script, click **Deploy → New deployment**.
 2. Click the gear icon next to **Select type** and choose **Web app**.
 3. Fill in:
@@ -35,10 +38,10 @@ See [`ADMIN_SETUP.md`](./ADMIN_SETUP.md) to set your hashed Admin password in Ap
 4. Click **Deploy** and copy the **Web app URL** (`https://script.google.com/macros/s/.../exec`).
 
 ## Step 6: Connect Frontend Environment Variable
-Set the copied Web App URL in `.env` (for local development) and in Vercel **Environment Variables**:
+Set the existing Web App URL in `.env` (for local development) and in Vercel **Environment Variables**:
 
 ```env
-VITE_APPS_SCRIPT_URL=https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec
+VITE_APPS_SCRIPT_URL=https://script.google.com/macros/s/AKfycbyZNjCOpAJh13lg1kLSEG0UOth7ph5fyZJTLIrZy-fChwr-JtACEBXvV0aUGpwn5HvB/exec
 ```
 
-> **Important:** Whenever you edit `Code.gs` later, go to **Deploy → Manage deployments → Edit (pencil icon) → Version: New version → Deploy** so changes go live.
+> **Important:** After changing the Vercel environment variable, redeploy the website so the new value is compiled into the frontend bundle. Do not run `initializeDatabase` against a spreadsheet that already contains registrations.

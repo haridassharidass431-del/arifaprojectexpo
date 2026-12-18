@@ -77,6 +77,41 @@ describe('validation utilities', () => {
     expect(validateRegistrationForm(form, CATEGORIES)).toEqual({});
   });
 
+  it('requires the school village name', () => {
+    const form = buildValidForm();
+    form.schoolVillage = '';
+    expect(validateRegistrationForm(form, CATEGORIES).schoolVillage).toBe(
+      'School village name is required.',
+    );
+  });
+
+  it('allows blank mobile numbers for non-leader members', () => {
+    const form = buildValidForm();
+    form.members[1].phone = '';
+    expect(validateRegistrationForm(form, CATEGORIES)).toEqual({});
+  });
+
+  it('requires a valid mobile number for the selected team leader', () => {
+    const form = buildValidForm();
+    form.members[0].phone = '';
+    expect(validateRegistrationForm(form, CATEGORIES)['members.0.phone']).toBe(
+      'Team Leader mobile number is required.',
+    );
+
+    form.members[0].phone = '12345';
+    expect(validateRegistrationForm(form, CATEGORIES)['members.0.phone']).toContain(
+      'valid 10-digit Indian mobile number',
+    );
+  });
+
+  it('validates an optional member mobile number when one is provided', () => {
+    const form = buildValidForm();
+    form.members[1].phone = '12345';
+    expect(validateRegistrationForm(form, CATEGORIES)['members.1.phone']).toContain(
+      'valid 10-digit Indian mobile number',
+    );
+  });
+
   it('validates mentor details when they are provided', () => {
     const form = buildValidForm();
     form.teacherPhone = '';
@@ -98,13 +133,4 @@ describe('validation utilities', () => {
     expect(errors.projectDescription).toBeDefined();
     expect(errors['members.0.studentClass']).toContain('10, 11, or 12');
   });
-
-  it('requires the school village name', () => {
-    const form = buildValidForm();
-    form.schoolVillage = '';
-    expect(validateRegistrationForm(form, CATEGORIES).schoolVillage).toBe(
-      'School village name is required.',
-    );
-  });
-
 });

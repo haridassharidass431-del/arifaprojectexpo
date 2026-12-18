@@ -103,10 +103,12 @@ export function RegisterPage() {
     }
 
     // Client-side duplicate guard in sessionStorage to prevent accidental double-submit
-    const firstMemberPhone = normalizeIndianPhone(formWithCategory.members[0]?.phone ?? '');
+    const leaderPhone = normalizeIndianPhone(
+      formWithCategory.members[formWithCategory.teamLeaderIndex]?.phone ?? '',
+    );
     const fingerprint = `${formWithCategory.teamName.trim().toLowerCase()}|${formWithCategory.projectTitle
       .trim()
-      .toLowerCase()}|${firstMemberPhone}`;
+      .toLowerCase()}|${leaderPhone}`;
 
     try {
       const recentRaw = sessionStorage.getItem(RECENT_SUBMIT_KEY);
