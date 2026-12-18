@@ -44,6 +44,7 @@ function buildValidForm(): RegistrationFormInput {
     teacherName: 'Mrs. Priya Mani',
     teacherPhone: '9443322110',
     district: 'Nagapattinam',
+    schoolVillage: 'Keezhaiyur',
   };
 }
 
@@ -97,4 +98,13 @@ describe('validation utilities', () => {
     expect(errors.projectDescription).toBeDefined();
     expect(errors['members.0.studentClass']).toContain('10, 11, or 12');
   });
+
+  it('requires the school village name', () => {
+    const form = buildValidForm();
+    form.schoolVillage = '';
+    expect(validateRegistrationForm(form, CATEGORIES).schoolVillage).toBe(
+      'School village name is required.',
+    );
+  });
+
 });

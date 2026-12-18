@@ -48,6 +48,7 @@ export interface RegistrationFormInput {
   teacherName: string;
   teacherPhone: string;
   district: string;
+  schoolVillage: string;
 }
 
 export interface RegistrationSubmissionResult {

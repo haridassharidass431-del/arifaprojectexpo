@@ -99,6 +99,9 @@ export function validateRegistrationForm(
   if (!form.district.trim()) {
     errors.district = 'School district is required.';
   }
+  if (!form.schoolVillage.trim()) {
+    errors.schoolVillage = 'School village name is required.';
+  }
 
   return errors;
 }

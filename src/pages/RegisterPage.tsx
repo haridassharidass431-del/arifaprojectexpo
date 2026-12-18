@@ -35,6 +35,7 @@ function createInitialForm(defaultCategory: string): RegistrationFormInput {
     teacherName: '',
     teacherPhone: '',
     district: 'Nagapattinam',
+    schoolVillage: '',
   };
 }
 
@@ -422,6 +423,23 @@ export function RegisterPage() {
                   ))}
                 </select>
                 {errors.district && <p className="mt-1 text-xs text-rose-300">{t(errors.district)}</p>}
+              </div>
+
+              <div>
+                <label htmlFor="schoolVillage" className="block text-xs font-semibold text-slate-200">
+                  {t('School Village Name')} <span className="text-rose-400">*</span>
+                </label>
+                <input
+                  id="schoolVillage"
+                  type="text"
+                  value={form.schoolVillage}
+                  onChange={(e) => setForm((p) => ({ ...p, schoolVillage: e.target.value }))}
+                  placeholder={t('e.g., Keezhaiyur')}
+                  className="mt-1.5 w-full rounded-xl border border-white/15 bg-[#080D2B]/80 px-4 py-3 text-sm text-white placeholder-slate-400 outline-none focus:border-[#00D9FF] focus:ring-2 focus:ring-[#00D9FF]/30"
+                />
+                {errors.schoolVillage && (
+                  <p className="mt-1 text-xs text-rose-300">{t(errors.schoolVillage)}</p>
+                )}
               </div>
 
               <div>

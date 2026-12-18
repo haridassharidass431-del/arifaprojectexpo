@@ -18,6 +18,7 @@ describe('RegisterPage validation & honest backend warning', () => {
     );
 
     expect(screen.getByText('Your Expo Entry')).toBeInTheDocument();
+    expect(screen.getByRole('textbox', { name: /School Village Name/i })).toHaveValue('');
 
     // Switch to 3 students and verify Member 3 fields render
     fireEvent.click(screen.getByRole('button', { name: /3 Students/i }));
@@ -27,6 +28,7 @@ describe('RegisterPage validation & honest backend warning', () => {
     fireEvent.click(screen.getByRole('button', { name: /Submit Team Registration/i }));
 
     expect(await screen.findByText(/Team name is required/i)).toBeInTheDocument();
+    expect(await screen.findByText(/School village name is required/i)).toBeInTheDocument();
     expect(screen.queryByText(/Registration Confirmed/i)).not.toBeInTheDocument();
   });
 });

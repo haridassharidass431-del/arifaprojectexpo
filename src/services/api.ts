@@ -15,6 +15,7 @@ interface ApiEnvelope<T> {
   ok: boolean;
   data?: T;
   error?: string;
+  message?: string;
   code?: string;
 }
 
@@ -73,7 +74,7 @@ async function postToAppsScript<T>(payload: Record<string, unknown>): Promise<T>
   }
 
   if (!json.ok || json.data === undefined) {
-    throw new ApiError(json.error || 'Request failed on server.', json.code);
+    throw new ApiError(json.error || json.message || 'Request failed on server.', json.code);
   }
 
   return json.data;
@@ -95,19 +96,14 @@ export async function fetchPublicConfig(): Promise<PublicConfigPayload | null> {
   }
   const json = (await response.json()) as ApiEnvelope<PublicConfigPayload>;
   if (!json.ok || !json.data) {
-    throw new Error(json.error || 'Failed to load public configuration.');
+    throw new Error(json.error || json.message || 'Failed to load public configuration.');
   }
   return json.data;
 }
 
 interface SubmitRegistrationResponse {
-  success: boolean;
-  message?: string;
-  error?: string;
-  code?: string;
   registrationId?: string;
-  studentIds?: string[];
-  registrationDate?: string;
+  submissionDate?: string;
   status?: RegistrationStatus;
 }
 
@@ -131,21 +127,24 @@ export async function submitTeamRegistration(
   }));
 
   const requestBody = {
-    action: 'submitRegistration',
-    data: {
-      teamName: form.teamName.trim(),
-      projectTitle: form.projectTitle.trim(),
-      projectDescription: form.projectDescription.trim(),
-      schoolDistrict: form.district.trim(),
-      guidingTeacherName: form.teacherName.trim(),
-      teacherMobileNumber: normalizeIndianPhone(form.teacherPhone),
-      teamLeaderMemberNumber: form.teamLeaderIndex + 1,
-      members: normalizedMembers.map((m) => ({
-        fullName: m.fullName,
-        class: m.studentClass,
-        schoolName: m.schoolName,
-        mobileNumber: m.phone,
-        email: m.email,
+    action: 'registerTeam',
+    payload: {
+      Team_Name: form.teamName.trim(),
+      Project_Title: form.projectTitle.trim(),
+      Category: form.category.trim(),
+      Project_Description: form.projectDescription.trim(),
+      Team_Size: activeMembers.length,
+      Team_Leader: `Member ${form.teamLeaderIndex + 1}`,
+      Guiding_Teacher_Name: form.teacherName.trim(),
+      Teacher_Mobile_Number: normalizeIndianPhone(form.teacherPhone),
+      School_District: form.district.trim(),
+      School_Village_Name: form.schoolVillage.trim(),
+      Members: normalizedMembers.map((member) => ({
+        Full_Name: member.fullName,
+        Class: member.studentClass,
+        School_Name: member.schoolName,
+        Student_Mobile: member.phone,
+        Email: member.email,
       })),
     },
   };
@@ -172,9 +171,10 @@ export async function submitTeamRegistration(
     throw new ApiError(`Server responded with HTTP ${response.status}.`, 'HTTP_ERROR');
   }
 
-  let json: SubmitRegistrationResponse;
+  let json: ApiEnvelope<SubmitRegistrationResponse> & SubmitRegistrationResponse;
   try {
-    json = (await response.json()) as SubmitRegistrationResponse;
+    json = (await response.json()) as ApiEnvelope<SubmitRegistrationResponse> &
+      SubmitRegistrationResponse;
   } catch {
     throw new ApiError(
       'Received an invalid response from the registration backend. Ensure the Apps Script Web App is deployed with "Anyone" access.',
@@ -182,17 +182,19 @@ export async function submitTeamRegistration(
     );
   }
 
-  if (!json.success || !json.registrationId) {
-    throw new ApiError(json.message || json.error || 'Request failed on server.', json.code);
+  if (!json.ok) {
+    throw new ApiError(json.error || json.message || 'Request failed on server.', json.code);
+  }
+  const registration = json.data ?? json;
+  if (!registration.registrationId) {
+    throw new ApiError('Received an incomplete registration response from the backend.', 'INVALID_RESPONSE');
   }
 
   const leaderMember = normalizedMembers[form.teamLeaderIndex] ?? normalizedMembers[0];
 
   return {
-    registrationId: json.registrationId,
-    studentIds: Array.isArray(json.studentIds) ? json.studentIds : [],
-    message: json.message,
-    submissionDate: json.registrationDate || new Date().toISOString(),
+    registrationId: registration.registrationId,
+    submissionDate: registration.submissionDate || new Date().toISOString(),
     teamName: form.teamName.trim(),
     projectTitle: form.projectTitle.trim(),
     category: form.category.trim(),
@@ -203,7 +205,7 @@ export async function submitTeamRegistration(
     district: form.district.trim(),
     teacherName: form.teacherName.trim(),
     teacherPhone: normalizeIndianPhone(form.teacherPhone),
-    status: json.status || 'Pending',
+    status: registration.status || 'Pending',
     members: normalizedMembers,
   };
 }
