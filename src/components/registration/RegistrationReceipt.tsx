@@ -147,7 +147,7 @@ export function RegistrationReceipt({ result, onRegisterAnother }: RegistrationR
               <div>
                 <dt className="text-xs text-slate-400">{t('Registration Status')}</dt>
                 <dd className="inline-block rounded-full bg-[#00D9FF]/20 px-2.5 py-0.5 text-xs font-bold text-[#00D9FF]">
-                  {t(result.status)}
+                  {t('Successful')}
                 </dd>
               </div>
             </dl>

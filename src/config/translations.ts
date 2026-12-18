@@ -234,6 +234,7 @@ export const TAMIL_TRANSLATIONS: Record<string, string> = {
   'Team & Project Information': 'அணி & திட்ட விவரங்கள்',
   'Category': 'பிரிவு',
   'Registration Status': 'பதிவு நிலை',
+  'Successful': 'வெற்றிகரமாக முடிந்தது',
   'School & Mentor Information': 'பள்ளி & வழிகாட்டி விவரங்கள்',
   'School & Optional Mentor Information': 'பள்ளி & விருப்ப வழிகாட்டி விவரங்கள்',
   'Primary School': 'முதன்மைப் பள்ளி',

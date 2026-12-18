@@ -44,6 +44,7 @@ describe('RegistrationReceipt', () => {
     const printButton = screen.getByRole('button', { name: 'Print Registration Receipt' });
     const receiptDetails = screen.getByText('Team & Project Information');
 
+    expect(screen.getByText('Successful')).toBeInTheDocument();
     expect(token.compareDocumentPosition(printButton) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(printButton.compareDocumentPosition(receiptDetails) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
