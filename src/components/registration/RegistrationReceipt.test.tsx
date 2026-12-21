@@ -13,6 +13,7 @@ const result: RegistrationSubmissionResult = {
   projectTitle: 'Clean Water Model',
   category: 'Science Projects',
   projectDescription: 'A project demonstrating clean water filtration.',
+  projectRequirements: 'One table and electrical power.',
   teamLeader: 'A Student',
   memberCount: 1,
   schoolName: 'Example School',

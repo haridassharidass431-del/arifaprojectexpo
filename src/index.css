@@ -39,6 +39,132 @@
     opacity: 0.45;
     transform: scale(1);
   }
+
+  @keyframes bannerSmoke {
+    0% {
+      opacity: 0;
+      transform: translate3d(-8%, 12%, 0) scale(0.75);
+    }
+    35% {
+      opacity: 0.42;
+    }
+    100% {
+      opacity: 0;
+      transform: translate3d(12%, -24%, 0) scale(1.45);
+    }
+  }
+
+  @keyframes bannerFlash {
+    0%, 88%, 100% {
+      opacity: 0;
+      transform: translateX(-120%) skewX(-18deg);
+    }
+    92% {
+      opacity: 0.7;
+    }
+    96% {
+      opacity: 0.15;
+    }
+  }
+
+  @keyframes bannerBorderShift {
+    0% {
+      background-position: 0 50%, 0 50%;
+    }
+    100% {
+      background-position: 0 50%, 300% 50%;
+    }
+  }
+
+  @keyframes bannerBorderGlow {
+    0%, 100% {
+      box-shadow: 0 0 18px rgba(0, 217, 255, 0.16);
+    }
+    50% {
+      box-shadow: 0 0 30px rgba(118, 43, 223, 0.32);
+    }
+  }
+
+  .banner-effect {
+    position: relative;
+    isolation: isolate;
+    border: 2px solid transparent;
+    background:
+      linear-gradient(#080D2B, #080D2B) padding-box,
+      linear-gradient(120deg, #00D9FF, #762BDF, #FFC928, #00D9FF) border-box;
+    background-size: auto, 300% 300%;
+    animation: bannerBorderShift 5s linear infinite, bannerBorderGlow 3.2s ease-in-out infinite;
+  }
+
+  @media (max-width: 639px) {
+    .banner-effect {
+      max-width: 100%;
+    }
+
+    .banner-effect img {
+      max-height: 68vh;
+      object-position: center;
+    }
+  }
+
+  .banner-effect::before {
+    content: '';
+    position: absolute;
+    inset: -18%;
+    z-index: -1;
+    background:
+      radial-gradient(circle at 20% 50%, rgba(0, 217, 255, 0.28), transparent 35%),
+      radial-gradient(circle at 80% 40%, rgba(118, 43, 223, 0.28), transparent 38%);
+    filter: blur(24px);
+    animation: pulseGlow 5s ease-in-out infinite;
+  }
+
+  .banner-smoke {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .banner-smoke span {
+    position: absolute;
+    width: 42%;
+    aspect-ratio: 1;
+    border-radius: 9999px;
+    background: radial-gradient(circle, rgba(205, 235, 255, 0.28), rgba(0, 217, 255, 0.08) 45%, transparent 72%);
+    filter: blur(18px);
+    opacity: 0;
+    animation: bannerSmoke 7s ease-out infinite;
+  }
+
+  .banner-smoke span:nth-child(1) {
+    left: -12%;
+    bottom: -45%;
+  }
+
+  .banner-smoke span:nth-child(2) {
+    left: 28%;
+    bottom: -55%;
+    animation-delay: -2.4s;
+  }
+
+  .banner-smoke span:nth-child(3) {
+    right: -16%;
+    bottom: -48%;
+    animation-delay: -4.8s;
+  }
+
+  .banner-flash {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    width: 45%;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+    filter: blur(8px);
+    animation: bannerFlash 8s ease-in-out infinite;
+  }
   50% {
     opacity: 0.85;
     transform: scale(1.06);
@@ -194,6 +320,7 @@
     transition-duration: 0.01ms !important;
   }
   .animate-prize-pop, .ambient-orb { animation: none !important; }
+  .banner-effect, .banner-effect::before, .banner-smoke span, .banner-flash { animation: none !important; }
   .logo-spin-once, .touch-ripple, .touch-jiggle { animation: none !important; }
 }
 

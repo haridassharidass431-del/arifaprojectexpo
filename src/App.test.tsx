@@ -75,7 +75,8 @@ describe('PROJECT EXPO 2027 route rendering', () => {
     renderRoute('/contact');
     expect(screen.getByText(/Contact & School Participation Guide/i)).toBeInTheDocument();
     expect(screen.getByText(/Official School Invitation Circular/i)).toBeInTheDocument();
-    expect(screen.getAllByText(/\+91 99944 45396/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/\+91 87606 23975/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/\+91 80721 77580/i).length).toBeGreaterThan(0);
   });
 
   it('renders PromoBannersPage with 1920x700 and 1080x1350 specs and deferred QR box', () => {

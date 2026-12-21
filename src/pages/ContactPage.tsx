@@ -11,7 +11,11 @@ import {
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { FaqSection } from '../components/home/FaqSection';
-import { buildWhatsAppUrl, COLLEGE_ASSETS } from '../config/eventConfig';
+import {
+  buildWhatsAppUrl,
+  CAMPUS_CONTACT_NUMBERS,
+  COLLEGE_ASSETS,
+} from '../config/eventConfig';
 import { useEventConfig } from '../context/EventContext';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -96,14 +100,19 @@ export function ContactPage() {
                     <p className="text-slate-300">{t(settings.address)}</p>
                   </div>
                 </div>
-                <div className="flex items-center gap-3">
-                  <Phone className="h-5 w-5 shrink-0 text-[#FFC928]" />
-                  <a
-                    href={`tel:${settings.contactNumber.replace(/\s+/g, '')}`}
-                    className="font-semibold hover:text-[#00D9FF]"
-                  >
-                    {settings.contactNumber}
-                  </a>
+                <div className="flex items-start gap-3">
+                  <Phone className="mt-0.5 h-5 w-5 shrink-0 text-[#FFC928]" />
+                  <div className="flex flex-col gap-1">
+                    {CAMPUS_CONTACT_NUMBERS.map((phone) => (
+                      <a
+                        key={phone}
+                        href={`tel:${phone.replace(/\s+/g, '')}`}
+                        className="font-semibold hover:text-[#00D9FF]"
+                      >
+                        {phone}
+                      </a>
+                    ))}
+                  </div>
                 </div>
                 <div className="flex items-center gap-3">
                   <Mail className="h-5 w-5 shrink-0 text-[#00D9FF]" />
@@ -121,7 +130,7 @@ export function ContactPage() {
                   className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-emerald-500 px-4 py-3 text-sm font-extrabold text-slate-950 transition hover:bg-emerald-400"
                 >
                   <MessageCircle className="h-4 w-4" />
-                  {t('Chat on WhatsApp')}
+                  {t('Join WhatsApp Help Group')}
                 </a>
                 <a
                   href={settings.websiteUrl}
@@ -262,7 +271,8 @@ export function ContactPage() {
                 </div>
               </div>
               <p className="text-xs text-slate-300">
-                {t('Campus Venue')}: {t(settings.address)} | {t('Contact')}: {settings.contactNumber} | {t('Email')}:{' '}
+                {t('Campus Venue')}: {t(settings.address)} | {t('Contact')}:{' '}
+                {CAMPUS_CONTACT_NUMBERS.join(' / ')} | {t('Email')}:{' '}
                 {settings.email}
               </p>
             </div>

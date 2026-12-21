@@ -38,11 +38,11 @@ function LayoutContent({ children }: { children: ReactNode }) {
         href={whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={t('Chat on WhatsApp with Project Expo Helpdesk')}
+        aria-label={t('Join WhatsApp Help Group')}
         className="no-print fixed right-4 bottom-4 z-40 hidden items-center gap-2 rounded-full bg-emerald-500 px-4 py-3 text-sm font-bold text-slate-950 shadow-xl shadow-emerald-500/30 transition hover:scale-105 hover:bg-emerald-400 sm:inline-flex sm:right-6 sm:bottom-6"
       >
         <MessageCircle className="h-5 w-5" />
-        <span className="hidden sm:inline">{t('WhatsApp Help')}</span>
+        <span className="hidden sm:inline">{t('Join WhatsApp Help Group')}</span>
       </a>
       <CursorEffect />
       <TouchFeedback />

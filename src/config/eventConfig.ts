@@ -5,6 +5,7 @@ export const COLLEGE_ASSETS = {
   campusMain: '/images/college/campus-block1.jpg',
   campusAiic: '/images/college/campus-aiic.png',
   campusEvents: '/images/college/campus-events.png',
+  projectExpoPoster: '/images/college/project-expo-poster.jpg',
 } as const;
 
 export const APPS_SCRIPT_URL = (import.meta.env.VITE_APPS_SCRIPT_URL ?? '').trim();
@@ -28,6 +29,8 @@ export const PUBLIC_SITE_URL = isValidPublicSiteUrl(configuredPublicSiteUrl)
   : DEFAULT_PUBLIC_SITE_URL;
 export const EVENT_HELP_PHONE = '7339635485';
 export const EVENT_HELP_PHONE_INTERNATIONAL = `91${EVENT_HELP_PHONE}`;
+export const CAMPUS_CONTACT_NUMBERS = ['+91 87606 23975', '+91 80721 77580'] as const;
+export const WHATSAPP_HELP_GROUP_URL = 'https://chat.whatsapp.com/EEpyw7dYB1dGdzJ03jU1LQ';
 export const EVENT_REGISTRATION_DEADLINE = '20 January 2027';
 
 export const DEFAULT_EVENT_SETTINGS: EventSettings = {
@@ -39,7 +42,7 @@ export const DEFAULT_EVENT_SETTINGS: EventSettings = {
   venue: 'Arifa Institute of Technology Campus, Block-1 & AIIC Arena',
   address: 'Esanoor, Keezhaiyur (PO), Nagapattinam (DT), Tamil Nadu, South India - 609304',
   registrationDeadline: EVENT_REGISTRATION_DEADLINE,
-  contactNumber: '+91 73396 35485',
+  contactNumber: CAMPUS_CONTACT_NUMBERS[0],
   whatsappNumber: EVENT_HELP_PHONE_INTERNATIONAL,
   email: 'contact@aitech.org.in',
   websiteUrl: 'https://arifatech.edu.in/',
@@ -63,6 +66,6 @@ export const TAMIL_NADU_DISTRICTS = [
 ] as const;
 
 export function buildWhatsAppUrl(_whatsappNumber: string, message: string): string {
-  const cleanNumber = EVENT_HELP_PHONE_INTERNATIONAL;
-  return `https://wa.me/${cleanNumber}?text=${encodeURIComponent(message)}`;
+  void message;
+  return WHATSAPP_HELP_GROUP_URL;
 }

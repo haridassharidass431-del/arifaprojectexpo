@@ -294,6 +294,17 @@ export function RegistrationsTable({
                 </p>
               </div>
 
+              {selectedTeam.projectRequirements && (
+                <div className="rounded-2xl border border-[#00D9FF]/20 bg-[#00D9FF]/10 p-4">
+                  <p className="text-xs font-bold text-[#00D9FF] uppercase">
+                    Project / Student Requirements
+                  </p>
+                  <p className="mt-1.5 leading-relaxed text-slate-200">
+                    {selectedTeam.projectRequirements}
+                  </p>
+                </div>
+              )}
+
               <div className="grid gap-3 sm:grid-cols-2">
                 <div className="rounded-2xl bg-white/5 p-4 text-xs">
                   <p className="font-bold text-[#00D9FF] uppercase">School &amp; Category</p>

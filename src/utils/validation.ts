@@ -46,6 +46,10 @@ export function validateRegistrationForm(
     errors.projectDescription = 'Project description cannot exceed 1200 characters.';
   }
 
+  if (form.projectRequirements.length > 600) {
+    errors.projectRequirements = 'Project / student requirements cannot exceed 600 characters.';
+  }
+
   if (![1, 2, 3].includes(form.memberCount)) {
     errors.memberCount = 'Team size must be between 1 and 3 students.';
   }

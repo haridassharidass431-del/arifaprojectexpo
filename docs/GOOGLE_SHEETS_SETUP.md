@@ -2,10 +2,8 @@
 
 Follow these steps to connect **PROJECT EXPO 2027** to a private Google Sheet database using Google Apps Script.
 
-## Step 1: Create the Google Sheet
-1. Sign in to Google Drive with your official organizer Google account.
-2. Create a new Google Sheet named: **`PROJECT EXPO 2027 - Database`**.
-3. Keep the spreadsheet **Private** (do NOT share it publicly with "Anyone with the link").
+## Step 1: Use the Existing Google Sheet
+Use the existing **ARIFA COLLEGE PROJECT EXPO 2027** spreadsheet. Do not create another spreadsheet or delete/recreate any tabs. Keep the spreadsheet **Private**.
 
 ## Step 2: Paste the Apps Script Backend
 1. In your Google Sheet, click **Extensions → Apps Script**.
@@ -13,16 +11,17 @@ Follow these steps to connect **PROJECT EXPO 2027** to a private Google Sheet da
 3. Open [`backend/google-apps-script/Code.gs`](../backend/google-apps-script/Code.gs) from this repository, copy its full contents, and paste it into `Code.gs`.
 4. Click **Save** (`Ctrl + S`).
 
-## Step 3: Initialize the Three Sheets
-1. In the Apps Script toolbar function dropdown, select **`initializeDatabase`**.
-2. Click **Run**.
-3. Grant permissions when prompted (`Review Permissions` → select your Google account → `Allow`).
-4. Return to your Google Sheet and verify that these 3 tabs were created automatically:
-   - **`Registrations`** (`Registration ID`, `Submission Date`, `Team Name`, `Project Title`, `Category`, `Project Description`, `Team Leader`, `Member Count`, `School Name`, `District`, `Teacher Name`, `Teacher Phone`, `Registration Status`)
-   - **`TeamMembers`** (`Registration ID`, `Student Name`, `Class`, `School Name`, `Phone`, `Email`)
-   - **`EventSettings`** (`Event Name`, `Event Date`, `College Name`, `Venue`, `Registration Deadline`, `Contact Number`, `Prize Details`)
+## Step 3: Verify the Existing Tabs
+1. In the Apps Script function dropdown, select **`verifyDatabaseBinding`** and click **Run**.
+2. Check the execution log for the spreadsheet ID/name and required tab names. Confirm it reports **`TEAM_REGISTRATIONS`**, **`STUDENT_DATABASE`**, and **`EVENT_DASHBOARD`**.
+3. Do **not** run `initializeDatabase` against the existing spreadsheet; registration handlers fail clearly if a required tab is missing rather than creating a replacement.
 
-Registration tokens are issued sequentially as `001`, `002`, `003`, and stored with the registration ID (`AIT-EXPO27-T001`, etc.) in the existing `Registration ID` column. The Apps Script serializes registration writes and finds the next number from existing IDs, not sheet row numbers. An empty registration sheet starts at `001`; keep real registration rows intact so issued token numbers are not reused. No extra columns or sheets are required.
+Expected headers:
+- **`TEAM_REGISTRATIONS`**: `Registration ID`, `Submission Date`, `Team Name`, `Project Title`, `Category`, `Project Description`, `Team Leader`, `Member Count`, `School Name`, `District`, `Teacher Name`, `Teacher Phone`, `Registration Status`, `Project Requirements`
+- **`STUDENT_DATABASE`**: `Registration ID`, `Student Name`, `Class`, `School Name`, `Phone`, `Email`
+- **`EVENT_DASHBOARD`**: `Event Name`, `Event Date`, `College Name`, `Venue`, `Registration Deadline`, `Contact Number`, `Prize Details`
+
+Registration tokens are issued globally and sequentially as `001`, `002`, `003`, and stored with the registration ID (`AIT-EXPO27-T001`, etc.) in the existing `Registration ID` column. The Apps Script serializes registration writes and finds the next number from valid IDs in `TEAM_REGISTRATIONS`, not sheet row numbers, mobile numbers, or student records. If no valid registration IDs exist after test-data cleanup, numbering starts at `001`; keep genuine registration rows intact so issued token numbers are not reused. The `Project Requirements` column is used to store student-entered equipment or accessibility needs; no other extra columns or sheets are required.
 
 ## Step 4: Configure Admin Credentials Securely (No Hardcoded Passwords)
 See [`ADMIN_SETUP.md`](./ADMIN_SETUP.md) to set your hashed Admin password in Apps Script **Script Properties** before deploying.

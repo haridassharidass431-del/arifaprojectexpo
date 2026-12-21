@@ -38,7 +38,7 @@ export function Footer() {
                 className="inline-flex items-center gap-2 rounded-xl bg-emerald-500/20 px-4 py-2.5 text-sm font-semibold text-emerald-300 ring-1 ring-emerald-400/35 transition hover:bg-emerald-500/30"
               >
                 <MessageCircle className="h-4 w-4" />
-                {t('WhatsApp Helpdesk')}
+                {t('Join WhatsApp Help Group')}
               </a>
               <a
                 href={settings.websiteUrl}

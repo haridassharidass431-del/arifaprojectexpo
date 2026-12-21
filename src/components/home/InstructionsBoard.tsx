@@ -45,7 +45,7 @@ export function InstructionsBoard() {
                 {t('Register Your Team')} <ArrowRight className="h-4 w-4" />
               </Link>
               <a href={helpLink} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-emerald-400/40 bg-emerald-500/10 px-4 text-sm font-bold text-emerald-200 hover:bg-emerald-500/20">
-                <MessageCircle className="h-4 w-4" /> WhatsApp: 7339635485
+                <MessageCircle className="h-4 w-4" /> {t('Join WhatsApp Help Group')}
               </a>
             </div>
           </div>

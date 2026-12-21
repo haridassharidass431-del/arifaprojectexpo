@@ -16,6 +16,7 @@ function buildValidForm(): RegistrationFormInput {
     category: 'Science Projects',
     projectDescription:
       'A working sensor-assisted solar power telemetry kit built for rural school classrooms.',
+    projectRequirements: 'One table and electrical power.',
     memberCount: 2,
     members: [
       {

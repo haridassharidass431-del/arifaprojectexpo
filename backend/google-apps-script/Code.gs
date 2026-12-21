@@ -2,10 +2,10 @@
  * PROJECT EXPO 2027 - Arifa Institute of Technology, Nagapattinam
  * Google Apps Script Backend API + Google Sheets Database
  *
- * Sheets created automatically on initialization:
- *  1. Registrations
- *  2. TeamMembers
- *  3. EventSettings
+ * Existing spreadsheet tabs:
+ *  1. TEAM_REGISTRATIONS
+ *  2. STUDENT_DATABASE
+ *  3. EVENT_DASHBOARD
  *
  * Security:
  *  - Admin credentials are NEVER hardcoded. Set them via setupAdminCredentials()
@@ -15,9 +15,9 @@
  */
 
 var SHEET_NAMES = {
-  REGISTRATIONS: 'Registrations',
-  TEAM_MEMBERS: 'TeamMembers',
-  EVENT_SETTINGS: 'EventSettings',
+  REGISTRATIONS: 'TEAM_REGISTRATIONS',
+  TEAM_MEMBERS: 'STUDENT_DATABASE',
+  EVENT_SETTINGS: 'EVENT_DASHBOARD',
 };
 
 var REGISTRATIONS_HEADERS = [
@@ -34,6 +34,7 @@ var REGISTRATIONS_HEADERS = [
   'Teacher Name',
   'Teacher Phone',
   'Registration Status',
+  'Project Requirements',
 ];
 
 var TEAM_MEMBERS_HEADERS = [
@@ -323,8 +324,8 @@ function handleRegisterTeam_(payload) {
   lock.waitLock(15000);
   try {
     var ss = SpreadsheetApp.getActiveSpreadsheet();
-    var regSheet = ensureSheetWithHeaders_(ss, SHEET_NAMES.REGISTRATIONS, REGISTRATIONS_HEADERS);
-    var memSheet = ensureSheetWithHeaders_(ss, SHEET_NAMES.TEAM_MEMBERS, TEAM_MEMBERS_HEADERS);
+    var regSheet = getRequiredSheet_(ss, SHEET_NAMES.REGISTRATIONS);
+    var memSheet = getRequiredSheet_(ss, SHEET_NAMES.TEAM_MEMBERS);
 
     var categories = getStoredCategories_();
     var validCategoryNames = categories.map(function (c) {
@@ -355,36 +356,29 @@ function handleRegisterTeam_(payload) {
       var existingTeacherPhone = normalizePhone_(String(regRows[i][11] || ''));
 
       if (existingTeam === normTeam && existingSchool === normSchool) {
+        logRegistrationDuplicate_('DUPLICATE_TEAM_AND_SCHOOL', regRows[i][0], ss.getId());
         return jsonError_(
-          'A team with this Team Name from the same School is already registered.',
-          'DUPLICATE_TEAM',
+          'This Team Name and School combination is already registered.',
+          'DUPLICATE_TEAM_AND_SCHOOL',
         );
       }
       if (teacherPhone && existingTitle === normTitle && existingTeacherPhone === teacherPhone) {
+        logRegistrationDuplicate_('DUPLICATE_PROJECT_AND_TEACHER_PHONE', regRows[i][0], ss.getId());
         return jsonError_(
           'This Project Title is already registered under the same Teacher Phone.',
-          'DUPLICATE_PROJECT',
+          'DUPLICATE_PROJECT_AND_TEACHER_PHONE',
         );
       }
     }
 
-    var memberPhonesSet = {};
-    validated.data.members.forEach(function (m) {
-      if (m.phone) {
-        memberPhonesSet[m.phone] = true;
-      }
-    });
-
-    for (var j = 1; j < memRows.length; j++) {
-      var existingPhone = normalizePhone_(String(memRows[j][4] || ''));
-      if (memberPhonesSet[existingPhone]) {
-        return jsonError_(
-          'One of the student mobile numbers (' +
-            existingPhone +
-            ') is already registered in another team.',
-          'DUPLICATE_STUDENT_PHONE',
-        );
-      }
+    var studentDuplicate = findDuplicateStudentRecord_(validated.data.members, regRows, memRows);
+    if (studentDuplicate) {
+      logRegistrationDuplicate_(
+        studentDuplicate.code,
+        studentDuplicate.registrationId,
+        ss.getId(),
+      );
+      return jsonError_(studentDuplicate.message, studentDuplicate.code);
     }
 
     var registrationToken = generateNextRegistrationToken_(regRows);
@@ -392,6 +386,7 @@ function handleRegisterTeam_(payload) {
     var submissionDate = new Date().toISOString();
     var status = 'Pending';
 
+    ensureRegistrationRequirementsHeader_(regSheet);
     regSheet.appendRow([
       registrationId,
       submissionDate,
@@ -406,6 +401,7 @@ function handleRegisterTeam_(payload) {
       validated.data.teacherName,
       validated.data.teacherPhone,
       status,
+      validated.data.projectRequirements,
     ]);
 
     validated.data.members.forEach(function (m) {
@@ -427,6 +423,7 @@ function handleRegisterTeam_(payload) {
       projectTitle: validated.data.projectTitle,
       category: validated.data.category,
       projectDescription: validated.data.projectDescription,
+      projectRequirements: validated.data.projectRequirements,
       teamLeader: validated.data.teamLeader,
       memberCount: validated.data.memberCount,
       schoolName: validated.data.schoolName,
@@ -439,6 +436,58 @@ function handleRegisterTeam_(payload) {
   } finally {
     lock.releaseLock();
   }
+}
+
+function findDuplicateStudentRecord_(newMembers, registrationRows, memberRows) {
+  var activeRegistrationIds = Object.create(null);
+  for (var i = 1; i < registrationRows.length; i++) {
+    var registrationId = String(registrationRows[i][0] || '').trim();
+    if (registrationId) activeRegistrationIds[registrationId] = true;
+  }
+
+  var incomingPhones = Object.create(null);
+  var incomingEmails = Object.create(null);
+  newMembers.forEach(function (member) {
+    if (member.phone) incomingPhones[normalizePhone_(member.phone)] = true;
+    if (member.email) incomingEmails[String(member.email).trim().toLowerCase()] = true;
+  });
+
+  for (var j = 1; j < memberRows.length; j++) {
+    var existingRegistrationId = String(memberRows[j][0] || '').trim();
+    // Orphaned student rows must not block a registration whose team row was deleted.
+    if (!activeRegistrationIds[existingRegistrationId]) continue;
+
+    var existingPhone = normalizePhone_(String(memberRows[j][4] || ''));
+    if (existingPhone && incomingPhones[existingPhone]) {
+      return {
+        code: 'DUPLICATE_STUDENT_PHONE',
+        message: 'A student mobile number is already registered to another team.',
+        registrationId: existingRegistrationId,
+      };
+    }
+
+    var existingEmail = String(memberRows[j][5] || '').trim().toLowerCase();
+    if (existingEmail && incomingEmails[existingEmail]) {
+      return {
+        code: 'DUPLICATE_STUDENT_EMAIL',
+        message: 'A student email address is already registered to another team.',
+        registrationId: existingRegistrationId,
+      };
+    }
+  }
+
+  return null;
+}
+
+function logRegistrationDuplicate_(reason, registrationId, spreadsheetId) {
+  Logger.log(
+    JSON.stringify({
+      event: 'registration_duplicate_blocked',
+      reason: reason,
+      registrationId: String(registrationId || ''),
+      spreadsheetId: String(spreadsheetId || ''),
+    }),
+  );
 }
 
 function normalizeRegistrationPayload_(payload) {
@@ -460,6 +509,8 @@ function normalizeRegistrationPayload_(payload) {
     projectTitle: source.Project_Title || source.projectTitle || '',
     category: source.Category || source.category || '',
     projectDescription: source.Project_Description || source.projectDescription || '',
+    projectRequirements:
+      source.Project_Requirements || source.projectRequirements || '',
     memberCount: source.Team_Size !== undefined ? source.Team_Size : source.memberCount,
     teamLeaderIndex: leaderIndex,
     teacherName: source.Guiding_Teacher_Name || source.teacherName || '',
@@ -484,6 +535,7 @@ function validateRegistrationPayload_(payload, validCategoryNames) {
   var projectTitle = String(payload.projectTitle || '').trim();
   var category = String(payload.category || 'Open Project / Event Activity').trim();
   var projectDescription = String(payload.projectDescription || '').trim();
+  var projectRequirements = String(payload.projectRequirements || '').trim();
   var memberCount = Number(payload.memberCount);
   var teamLeaderIndex = Number(payload.teamLeaderIndex);
   var teacherName = String(payload.teacherName || '').trim();
@@ -500,6 +552,9 @@ function validateRegistrationPayload_(payload, validCategoryNames) {
   }
   if (projectDescription.length < 20 || projectDescription.length > 1200) {
     return { valid: false, error: 'Project Description must be 20 to 1200 characters.' };
+  }
+  if (projectRequirements.length > 600) {
+    return { valid: false, error: 'Project Requirements cannot exceed 600 characters.' };
   }
   if ([1, 2, 3].indexOf(memberCount) === -1 || members.length !== memberCount) {
     return { valid: false, error: 'Team must contain between 1 and 3 members.' };
@@ -521,6 +576,7 @@ function validateRegistrationPayload_(payload, validCategoryNames) {
 
   var cleanMembers = [];
   var seenPhones = {};
+  var seenEmails = {};
   for (var i = 0; i < members.length; i++) {
     var m = members[i] || {};
     var fullName = String(m.fullName || '').trim();
@@ -557,6 +613,13 @@ function validateRegistrationPayload_(payload, validCategoryNames) {
     if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return { valid: false, error: 'Member ' + (i + 1) + ' email format is invalid.' };
     }
+    var normalizedEmail = email.toLowerCase();
+    if (normalizedEmail && seenEmails[normalizedEmail]) {
+      return { valid: false, error: 'Duplicate email addresses within the same team are not allowed.' };
+    }
+    if (normalizedEmail) {
+      seenEmails[normalizedEmail] = true;
+    }
 
     cleanMembers.push({
       fullName: fullName,
@@ -578,6 +641,7 @@ function validateRegistrationPayload_(payload, validCategoryNames) {
       projectTitle: projectTitle,
       category: category,
       projectDescription: projectDescription,
+      projectRequirements: projectRequirements,
       memberCount: memberCount,
       teamLeader: cleanMembers[teamLeaderIndex].fullName,
       schoolName: cleanMembers[0].schoolName,
@@ -648,8 +712,8 @@ function requireAdminSession_(token) {
 
 function handleAdminGetDashboard_() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var regSheet = ensureSheetWithHeaders_(ss, SHEET_NAMES.REGISTRATIONS, REGISTRATIONS_HEADERS);
-  var memSheet = ensureSheetWithHeaders_(ss, SHEET_NAMES.TEAM_MEMBERS, TEAM_MEMBERS_HEADERS);
+  var regSheet = getRequiredSheet_(ss, SHEET_NAMES.REGISTRATIONS);
+  var memSheet = getRequiredSheet_(ss, SHEET_NAMES.TEAM_MEMBERS);
 
   var regValues = regSheet.getDataRange().getValues();
   var memValues = memSheet.getDataRange().getValues();
@@ -721,6 +785,7 @@ function handleAdminGetDashboard_() {
       teacherName: String(r[10] || ''),
       teacherPhone: String(r[11] || ''),
       status: status,
+      projectRequirements: String(r[13] || ''),
       members: membersByReg[id] || [],
     });
   }
@@ -748,7 +813,7 @@ function handleAdminUpdateStatus_(registrationId, status) {
     return jsonError_('Invalid registrationId or status.', 'VALIDATION_ERROR');
   }
   var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var regSheet = ensureSheetWithHeaders_(ss, SHEET_NAMES.REGISTRATIONS, REGISTRATIONS_HEADERS);
+  var regSheet = getRequiredSheet_(ss, SHEET_NAMES.REGISTRATIONS);
   var rows = regSheet.getDataRange().getValues();
   for (var i = 1; i < rows.length; i++) {
     if (String(rows[i][0]) === String(registrationId)) {
@@ -813,7 +878,7 @@ function handleAdminSaveSettings_(settings) {
   };
 
   var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var sheet = ensureSheetWithHeaders_(ss, SHEET_NAMES.EVENT_SETTINGS, EVENT_SETTINGS_HEADERS);
+  var sheet = getRequiredSheet_(ss, SHEET_NAMES.EVENT_SETTINGS);
   if (sheet.getLastRow() < 2) {
     sheet.appendRow([
       merged.eventName,
@@ -855,12 +920,44 @@ function ensureSheetWithHeaders_(ss, name, headers) {
   if (!sheet) {
     sheet = ss.insertSheet(name);
   }
+
+  function ensureRegistrationRequirementsHeader_(sheet) {
+    var headerRange = sheet.getRange(1, REGISTRATIONS_HEADERS.length);
+    if (!String(headerRange.getValue() || '').trim()) {
+      headerRange.setValue('Project Requirements');
+    }
+  }
   if (sheet.getLastRow() === 0) {
     sheet.appendRow(headers);
     sheet.getRange(1, 1, 1, headers.length).setFontWeight('bold');
     sheet.setFrozenRows(1);
   }
   return sheet;
+}
+
+function getRequiredSheet_(ss, name) {
+  var sheet = ss.getSheetByName(name);
+  if (!sheet) {
+    throw new Error('Required sheet "' + name + '" was not found in the bound spreadsheet.');
+  }
+  return sheet;
+}
+
+function verifyDatabaseBinding() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  if (!ss) {
+    throw new Error('This Apps Script is not bound to a Google Spreadsheet.');
+  }
+
+  var report = {
+    spreadsheetId: ss.getId(),
+    spreadsheetName: ss.getName(),
+    sheetNames: ss.getSheets().map(function (sheet) {
+      return sheet.getName();
+    }),
+  };
+  Logger.log(JSON.stringify(report));
+  return report;
 }
 
 function getStoredCategories_() {

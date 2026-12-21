@@ -42,6 +42,7 @@ export interface RegistrationFormInput {
   projectTitle: string;
   category: string;
   projectDescription: string;
+  projectRequirements: string;
   memberCount: 1 | 2 | 3;
   members: StudentMemberInput[];
   teamLeaderIndex: number;
@@ -61,6 +62,7 @@ export interface RegistrationSubmissionResult {
   projectTitle: string;
   category: string;
   projectDescription: string;
+  projectRequirements: string;
   teamLeader: string;
   memberCount: number;
   schoolName: string;
@@ -93,6 +95,7 @@ export interface AdminRegistrationRecord {
   projectTitle: string;
   category: string;
   projectDescription: string;
+  projectRequirements: string;
   teamLeader: string;
   memberCount: number;
   schoolName: string;

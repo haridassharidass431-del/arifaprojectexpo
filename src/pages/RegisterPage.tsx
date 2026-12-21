@@ -29,6 +29,7 @@ function createInitialForm(defaultCategory: string): RegistrationFormInput {
     projectTitle: '',
     category: defaultCategory,
     projectDescription: '',
+    projectRequirements: '',
     memberCount: 1,
     members: [createEmptyMember(), createEmptyMember(), createEmptyMember()],
     teamLeaderIndex: 0,
@@ -221,6 +222,38 @@ export function RegisterPage() {
           ))}
         </ol>
 
+        <aside
+          aria-labelledby="registration-requirements-title"
+          className="mt-4 rounded-2xl border border-[#00D9FF]/25 bg-[#00D9FF]/10 p-4 sm:p-5"
+        >
+          <div className="flex items-start gap-3">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#00D9FF]/15 text-[#00D9FF]">
+              <ShieldAlert className="h-5 w-5" />
+            </div>
+            <div>
+              <h2
+                id="registration-requirements-title"
+                className="font-display text-base font-bold text-white sm:text-lg"
+              >
+                {t('Registration Requirements')}
+              </h2>
+              <ul className="mt-3 grid gap-2 text-xs leading-relaxed text-slate-200 sm:grid-cols-2 sm:text-sm">
+                {[
+                  'Open to students in Classes 10, 11, and 12.',
+                  'Teams have 1–3 students from the same school.',
+                  'Bring a working project or prototype.',
+                  'Bring your project, school IDs, and receipt on event day.',
+                ].map((requirement) => (
+                  <li key={requirement} className="flex items-start gap-2">
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#FFC928]" />
+                    <span>{t(requirement)}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </aside>
+
         {!backendReady && (
           <div className="mt-8 flex items-start gap-3 rounded-2xl border border-amber-400/45 bg-amber-500/15 p-4 text-sm text-amber-100">
             <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-[#FFC928]" />
@@ -300,6 +333,33 @@ export function RegisterPage() {
                 <div className="mt-1 flex justify-between text-xs">
                   <span className="text-rose-300">{t(errors.projectDescription || '')}</span>
                   <span className="text-slate-400">{form.projectDescription.length}/1200</span>
+                </div>
+              </div>
+
+              <div className="sm:col-span-2">
+                <label
+                  htmlFor="projectRequirements"
+                  className="block text-xs font-semibold text-slate-200"
+                >
+                  {t('Project / Student Requirements')}{' '}
+                  <span className="text-slate-400">({t('Optional')})</span>
+                </label>
+                <textarea
+                  id="projectRequirements"
+                  rows={3}
+                  maxLength={600}
+                  value={form.projectRequirements}
+                  onChange={(e) =>
+                    setForm((p) => ({ ...p, projectRequirements: e.target.value }))
+                  }
+                  placeholder={t(
+                    'Tell us about electricity, internet, table, equipment, or accessibility needs...',
+                  )}
+                  className="mt-1.5 w-full rounded-xl border border-white/15 bg-[#080D2B]/80 px-4 py-3 text-sm text-white placeholder-slate-400 outline-none focus:border-[#00D9FF] focus:ring-2 focus:ring-[#00D9FF]/30"
+                />
+                <div className="mt-1 flex justify-between text-xs">
+                  <span className="text-rose-300">{t(errors.projectRequirements || '')}</span>
+                  <span className="text-slate-400">{form.projectRequirements.length}/600</span>
                 </div>
               </div>
 

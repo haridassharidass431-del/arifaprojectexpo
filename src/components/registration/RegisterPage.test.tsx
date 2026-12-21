@@ -18,7 +18,10 @@ describe('RegisterPage validation & honest backend warning', () => {
     );
 
     expect(screen.getByText('Your Expo Entry')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Registration Requirements' })).toBeInTheDocument();
+    expect(screen.getByText('Teams have 1–3 students from the same school.')).toBeInTheDocument();
     expect(screen.getByRole('textbox', { name: /School Village Name/i })).toHaveValue('');
+    expect(screen.getByRole('textbox', { name: /Project \/ Student Requirements/i })).toHaveValue('');
 
     // Switch to 3 students and verify Member 3 fields render
     fireEvent.click(screen.getByRole('button', { name: /3 Students/i }));

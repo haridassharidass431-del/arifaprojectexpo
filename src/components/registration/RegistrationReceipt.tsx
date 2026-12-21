@@ -68,7 +68,7 @@ export function RegistrationReceipt({ result, onRegisterAnother }: RegistrationR
             className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-emerald-500 px-5 py-3 text-sm font-extrabold text-slate-950 transition hover:bg-emerald-400"
           >
             <MessageCircle className="h-4 w-4" />
-            {t('WhatsApp Support')}
+            {t('Join WhatsApp Help Group')}
           </a>
 
           <button

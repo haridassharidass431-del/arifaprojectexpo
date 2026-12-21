@@ -11,6 +11,7 @@ const form: RegistrationFormInput = {
   projectTitle: 'Water Monitor',
   category: 'Open Project / Event Activity',
   projectDescription: 'A sample project description that is long enough.',
+  projectRequirements: 'One table and a standard electrical socket.',
   memberCount: 1,
   members: [
     {
@@ -59,6 +60,7 @@ describe('submitTeamRegistration', () => {
         Project_Title: 'Water Monitor',
         Category: 'Open Project / Event Activity',
         Project_Description: 'A sample project description that is long enough.',
+        Project_Requirements: 'One table and a standard electrical socket.',
         Team_Size: 1,
         Team_Leader: 'Member 1',
         Guiding_Teacher_Name: '',
