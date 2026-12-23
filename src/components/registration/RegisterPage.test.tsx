@@ -30,8 +30,10 @@ describe('RegisterPage validation & honest backend warning', () => {
     // Submit empty form -> must display validation errors and never fake success
     fireEvent.click(screen.getByRole('button', { name: /Submit Team Registration/i }));
 
-    expect(await screen.findByText(/Team name is required/i)).toBeInTheDocument();
+    expect(await screen.findByText(/Project title is required/i)).toBeInTheDocument();
     expect(await screen.findByText(/School village name is required/i)).toBeInTheDocument();
+    expect(screen.queryByRole('textbox', { name: /Team Name/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('combobox', { name: /Team Leader/i })).not.toBeInTheDocument();
     expect(screen.queryByText(/Registration Confirmed/i)).not.toBeInTheDocument();
   });
 });

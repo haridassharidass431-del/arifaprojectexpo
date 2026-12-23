@@ -43,7 +43,7 @@ describe('PROJECT EXPO 2027 route rendering', () => {
 
     fireEvent.click(screen.getAllByRole('button', { name: 'தமிழ்' })[0]);
 
-    expect(await screen.findByText('எப்படிச் சேர்வது')).toBeInTheDocument();
+    expect(await screen.findByText('தகுதி & விதிமுறைகள்')).toBeInTheDocument();
     await waitFor(() => expect(document.documentElement).toHaveAttribute('lang', 'ta'));
     expect(window.localStorage.getItem('arifa-project-expo-language')).toBe('ta');
 

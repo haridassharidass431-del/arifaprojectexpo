@@ -1,9 +1,9 @@
-import { ArrowRight, Award, Calendar, Clock3, Compass, MapPin, Sparkles, Trophy, Users } from 'lucide-react';
+import { ArrowRight, Award, Calendar, Clock3, Compass, MapPin, Rocket, Sparkles, Trophy, Users } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { COLLEGE_ASSETS } from '../../config/eventConfig';
 import { useEventConfig } from '../../context/EventContext';
 import { useLanguage } from '../../context/LanguageContext';
-import { ShareWebsiteQr } from '../layout/ShareWebsiteQr';
+import { WhatsAppGroupLink } from '../layout/WhatsAppGroupLink';
 import { CountdownTimer } from './CountdownTimer';
 
 export function HeroSection() {
@@ -27,17 +27,27 @@ export function HeroSection() {
               <span>{settings.collegeName} • {t('Nagapattinam')}</span>
             </div>
 
-            <h1 className="animate-rise-in mt-4 break-words font-display text-[2.15rem] font-bold leading-[1.02] tracking-tight text-white sm:mt-5 sm:text-6xl lg:text-[64px]">
-              <span className="bg-gradient-to-r from-white via-[#00D9FF] to-[#FFC928] bg-clip-text text-transparent">
-                {settings.eventName}
+            <h1 className="sr-only">PROJECT EXPO 2K27</h1>
+            <div className="hero-title-frame animate-rise-in mt-4 overflow-hidden rounded-2xl sm:mt-5">
+              <img
+                src={COLLEGE_ASSETS.projectExpoHero}
+                alt="PROJECT EXPO 2027 — Annual School Level Project Exhibition & Competition"
+                width="1936"
+                height="768"
+                fetchPriority="high"
+                className="hero-title-image block h-auto w-full object-contain"
+              />
+              <span className="hero-bulb-switch" aria-hidden="true" />
+              <span className="hero-rocket-launch" aria-hidden="true">
+                <Rocket />
               </span>
-            </h1>
+            </div>
 
-            <p className="mt-3 font-display text-sm font-bold leading-snug tracking-wide text-white sm:text-lg">
-              {t('Welcome Students — Arifa Project Expo 2K27')}
+            <p className="sr-only">
+              Welcome Students — Arifa Project Expo 2K27
             </p>
 
-            <p className="mt-4 font-display text-base font-bold tracking-[0.14em] text-[#FFC928] uppercase sm:text-xl sm:tracking-[0.22em]">
+            <p className="mt-4 text-center font-display text-base font-bold tracking-[0.14em] text-[#FFC928] uppercase sm:text-xl sm:tracking-[0.22em]">
               {t(settings.tagline)}
             </p>
 
@@ -49,11 +59,17 @@ export function HeroSection() {
                   <p className="mt-0.5 text-[10px] font-semibold leading-tight text-slate-100 sm:text-xs">{t('Show your best project')}</p>
                 </div>
               </div>
-              <div className="flex min-h-[68px] items-center gap-2.5 rounded-2xl border border-[#00D9FF]/40 bg-[#00D9FF]/10 px-3 py-2.5 sm:min-h-[76px] sm:gap-3 sm:px-4">
-                <Clock3 className="h-6 w-6 shrink-0 text-[#00D9FF] sm:h-7 sm:w-7" />
+              <div
+                role="alert"
+                aria-label={`${t('Registration Deadline')}: ${formatDate(settings.registrationDeadline)}`}
+                className="deadline-alert flex min-h-[68px] items-center gap-2.5 rounded-2xl border border-red-500/80 bg-red-600/25 px-3 py-2.5 shadow-lg shadow-red-500/20 sm:min-h-[76px] sm:gap-3 sm:px-4"
+              >
+                <Clock3 className="h-6 w-6 shrink-0 text-[#FFC928] sm:h-7 sm:w-7" />
                 <div>
-                  <p className="text-[9px] font-bold uppercase tracking-wide text-slate-300 sm:text-[10px]">{t('Registration Deadline')}</p>
-                  <p className="font-display text-xs font-extrabold leading-tight text-white sm:text-sm">{formatDate(settings.registrationDeadline)}</p>
+                  <p className="text-[9px] font-black uppercase tracking-[0.16em] text-red-300 sm:text-[10px]">{t('Registration Deadline')}</p>
+                  <p className="deadline-date font-display text-xs font-extrabold leading-tight text-white sm:text-sm">
+                    {formatDate(settings.registrationDeadline)}
+                  </p>
                 </div>
               </div>
             </div>
@@ -120,7 +136,7 @@ export function HeroSection() {
                 <span>{t('Explore Events')}</span>
               </Link>
 
-              <ShareWebsiteQr />
+              <WhatsAppGroupLink />
             </div>
           </div>
 

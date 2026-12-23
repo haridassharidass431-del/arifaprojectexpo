@@ -44,6 +44,7 @@ export function EventProvider({ children }: { children: ReactNode }) {
               Object.entries(remote.settings).filter(([key, val]) =>
                 key !== 'contactNumber' &&
                 key !== 'whatsappNumber' &&
+                key !== 'address' &&
                 key !== 'eventDate' &&
                 key !== 'eventIsoDate' &&
                 key !== 'registrationDeadline' &&
@@ -52,6 +53,7 @@ export function EventProvider({ children }: { children: ReactNode }) {
               ),
             ),
             eventName: DEFAULT_EVENT_SETTINGS.eventName,
+            address: DEFAULT_EVENT_SETTINGS.address,
             registrationDeadline: EVENT_REGISTRATION_DEADLINE,
             contactNumber: CAMPUS_CONTACT_NUMBERS[0],
             whatsappNumber: EVENT_HELP_PHONE_INTERNATIONAL,
@@ -83,6 +85,7 @@ export function EventProvider({ children }: { children: ReactNode }) {
               Object.entries(remote.settings).filter(([key, val]) =>
                 key !== 'contactNumber' &&
                 key !== 'whatsappNumber' &&
+                key !== 'address' &&
                 key !== 'eventDate' &&
                 key !== 'eventIsoDate' &&
                 key !== 'registrationDeadline' &&
@@ -91,6 +94,7 @@ export function EventProvider({ children }: { children: ReactNode }) {
               ),
             ),
             eventName: DEFAULT_EVENT_SETTINGS.eventName,
+            address: DEFAULT_EVENT_SETTINGS.address,
             registrationDeadline: EVENT_REGISTRATION_DEADLINE,
             contactNumber: CAMPUS_CONTACT_NUMBERS[0],
             whatsappNumber: EVENT_HELP_PHONE_INTERNATIONAL,
@@ -122,6 +126,7 @@ export function EventProvider({ children }: { children: ReactNode }) {
         setLocalSettings: (nextSettings) =>
           setSettings({
             ...nextSettings,
+            address: DEFAULT_EVENT_SETTINGS.address,
             eventDate: DEFAULT_EVENT_SETTINGS.eventDate,
             eventIsoDate: DEFAULT_EVENT_SETTINGS.eventIsoDate,
             registrationDeadline: EVENT_REGISTRATION_DEADLINE,

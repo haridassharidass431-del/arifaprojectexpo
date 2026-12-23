@@ -51,16 +51,19 @@ export function CountdownTimer({ targetIso }: { targetIso: string }) {
   ];
 
   return (
-    <div className="grid grid-cols-4 gap-2.5 sm:gap-3.5" aria-label={t('Event countdown timer')}>
+    <div
+      className="countdown-unique grid grid-cols-4 gap-2.5 sm:gap-3.5"
+      aria-label={t('Event countdown timer')}
+    >
       {units.map((unit) => (
         <div
           key={unit.label}
-          className="glass-card flex flex-col items-center justify-center rounded-2xl px-3 py-3 sm:px-5 sm:py-4"
+          className="countdown-unit glass-card flex flex-col items-center justify-center rounded-2xl px-3 py-3 sm:px-5 sm:py-4"
         >
-          <span className="font-mono text-2xl font-bold tracking-tight text-white sm:text-3xl">
+          <span className="countdown-number font-mono text-2xl font-black tracking-tight text-white sm:text-3xl">
             {String(unit.value).padStart(2, '0')}
           </span>
-          <span className="mt-1 text-[10px] font-bold tracking-widest text-[#00D9FF] uppercase sm:text-xs">
+          <span className="countdown-label mt-1 text-[10px] font-black tracking-widest text-[#FFC928] uppercase sm:text-xs">
             {t(unit.label)}
           </span>
         </div>

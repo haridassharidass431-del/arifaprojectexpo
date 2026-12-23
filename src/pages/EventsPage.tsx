@@ -1,4 +1,4 @@
-import { Activity, Lightbulb, Rocket, Sparkles, Users } from 'lucide-react';
+import { Activity, Lightbulb, Rocket, Sparkles, Trophy, Users } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useEventConfig } from '../context/EventContext';
 import { useLanguage } from '../context/LanguageContext';
@@ -10,7 +10,9 @@ export function EventsPage() {
   return (
     <div className="py-12 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl">
+        <div className="events-hero-panel relative overflow-hidden rounded-3xl border border-[#FFC928]/35 p-6 sm:p-10">
+          <div className="events-orbit" aria-hidden="true" />
+          <div className="relative max-w-3xl">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-[#00D9FF]/35 bg-[#00D9FF]/10 px-4 py-1 text-xs font-bold tracking-widest text-[#00D9FF] uppercase">
             <Sparkles className="h-3.5 w-3.5" />
             <span>{settings.eventName}</span>
@@ -22,6 +24,16 @@ export function EventsPage() {
             {t('Bring any original project, model, invention, performance, demonstration, or event-related activity. There are no fixed project categories. Share your idea with our visitors and judges on')}{' '}
             <span className="font-semibold text-white">{formatDate(settings.eventDate)}</span>.
           </p>
+          </div>
+        </div>
+
+        <div className="mt-7 flex flex-wrap items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-xs font-bold text-slate-200 sm:text-sm">
+          <Trophy className="h-5 w-5 text-[#FFC928]" />
+          <span>{t('Open to Classes 10, 11 & 12')}</span>
+          <span className="h-1 w-1 rounded-full bg-[#FFC928]" />
+          <span>{t('Teams of 1–3 students')}</span>
+          <span className="h-1 w-1 rounded-full bg-[#FFC928]" />
+          <span>{t('Any original project or activity')}</span>
         </div>
 
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">

@@ -30,12 +30,12 @@ export function Navbar() {
           onClick={spinLogo}
           className="brand-logo-link flex min-w-0 items-center gap-2 focus:outline-none sm:gap-3"
         >
-          <div className="shrink-0 rounded-xl bg-white px-2 py-1 shadow-md shadow-black/25 sm:px-2.5">
+          <div className="shrink-0 overflow-hidden rounded-full bg-white shadow-md shadow-black/25">
             <img
               src={COLLEGE_ASSETS.officialLogo}
               alt={t('Official college logo')}
               onAnimationEnd={() => setLogoSpinning(false)}
-              className={`brand-logo-img h-7 w-auto object-contain sm:h-11 ${logoSpinning ? 'logo-spin-once' : ''}`}
+              className={`brand-logo-img h-11 w-11 rounded-full object-cover sm:h-16 sm:w-16 ${logoSpinning ? 'logo-spin-once' : ''}`}
             />
           </div>
           <div className="min-w-0">

@@ -1,11 +1,13 @@
 import type { EventSettings } from '../types/expo';
 
 export const COLLEGE_ASSETS = {
-  officialLogo: '/images/college/ait-logo.png',
+  officialLogo: '/images/college/arifa-logo-round.png',
   campusMain: '/images/college/campus-block1.jpg',
   campusAiic: '/images/college/campus-aiic.png',
   campusEvents: '/images/college/campus-events.png',
   projectExpoPoster: '/images/college/project-expo-poster.jpg',
+  projectExpoHero: '/images/college/project-expo-hero.png',
+  incubationPhoto: '/images/college/incubation-photo.jpeg',
 } as const;
 
 export const APPS_SCRIPT_URL = (import.meta.env.VITE_APPS_SCRIPT_URL ?? '').trim();
@@ -40,7 +42,7 @@ export const DEFAULT_EVENT_SETTINGS: EventSettings = {
   eventIsoDate: '2027-01-21T09:00:00+05:30',
   collegeName: 'Arifa Institute of Technology',
   venue: 'Arifa Institute of Technology Campus, Block-1 & AIIC Arena',
-  address: 'Esanoor, Keezhaiyur (PO), Nagapattinam (DT), Tamil Nadu, South India - 609304',
+  address: 'Esanoor, Keezhaiyur (PO), Nagapattinam (DT), Tamil Nadu, South India - 611103',
   registrationDeadline: EVENT_REGISTRATION_DEADLINE,
   contactNumber: CAMPUS_CONTACT_NUMBERS[0],
   whatsappNumber: EVENT_HELP_PHONE_INTERNATIONAL,

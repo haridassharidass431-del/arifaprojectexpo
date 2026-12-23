@@ -1,5 +1,4 @@
 import { Award, CheckCircle2, Crown, Sparkles, Trophy } from 'lucide-react';
-import { Link } from 'react-router-dom';
 import { useEventConfig } from '../../context/EventContext';
 import { useLanguage } from '../../context/LanguageContext';
 
@@ -73,21 +72,13 @@ export function CertificatesPrizes() {
             <p className="mt-5 text-sm leading-relaxed text-slate-200 sm:text-base">
               {t(settings.certificateNote)}. {t('Every student in Classes 10, 11, and 12 who presents an approved project at the campus receives an official Participation Certificate from Arifa Institute of Technology.')}
             </p>
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/5 p-4">
-              <div>
-                <p className="text-xs font-bold tracking-wider text-slate-400 uppercase">
-                  {t('Registration Deadline')}
-                </p>
-                <p className="font-display text-base font-bold text-white">
-                  {formatDate(settings.registrationDeadline)}
-                </p>
-              </div>
-              <Link
-                to="/register"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#00D9FF] px-5 py-2.5 text-sm font-extrabold text-[#080D2B] transition hover:bg-white"
-              >
-                {t('Register Team Now')}
-              </Link>
+            <div className="mt-6 rounded-2xl border border-white/10 bg-white/5 p-4">
+              <p className="text-xs font-bold tracking-wider text-slate-400 uppercase">
+                {t('Registration Deadline')}
+              </p>
+              <p className="font-display text-base font-bold text-white">
+                {formatDate(settings.registrationDeadline)}
+              </p>
             </div>
           </div>
         </div>

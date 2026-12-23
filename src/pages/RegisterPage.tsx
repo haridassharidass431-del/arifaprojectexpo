@@ -62,7 +62,7 @@ export function RegisterPage() {
     setForm((prev) => ({
       ...prev,
       memberCount: count,
-      teamLeaderIndex: prev.teamLeaderIndex >= count ? 0 : prev.teamLeaderIndex,
+      teamLeaderIndex: 0,
     }));
   };
 
@@ -94,7 +94,12 @@ export function RegisterPage() {
     if (submitting) return;
 
     setServerError(null);
-    const formWithCategory: RegistrationFormInput = { ...form, category: effectiveCategory };
+    const formWithCategory: RegistrationFormInput = {
+      ...form,
+      category: effectiveCategory,
+      teamName: form.projectTitle.trim() || 'Project Team',
+      teamLeaderIndex: 0,
+    };
     const validationErrors = validateRegistrationForm(formWithCategory, []);
     setErrors(validationErrors);
 
@@ -201,59 +206,6 @@ export function RegisterPage() {
           </div>
         </div>
 
-        <ol aria-label={t('Registration steps')} className="mt-4 grid grid-cols-3 gap-2">
-          {[
-            { number: '01', label: 'Project', icon: Rocket },
-            { number: '02', label: 'Students', icon: Users },
-            { number: '03', label: 'Optional Mentor', icon: CheckCircle2 },
-          ].map(({ number, label, icon: StepIcon }) => (
-            <li
-              key={number}
-              className="flex min-w-0 flex-col items-center gap-1.5 rounded-2xl border border-white/10 bg-white/[0.035] px-1.5 py-2.5 text-center sm:flex-row sm:gap-3 sm:px-4 sm:py-3 sm:text-left"
-            >
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-[#1746D2]/35 text-[#00D9FF] sm:h-8 sm:w-8">
-                <StepIcon className="h-4 w-4" />
-              </span>
-              <span className="min-w-0">
-                <span className="hidden text-[9px] font-bold tracking-widest text-slate-400 sm:block">{number}</span>
-                <span className="block whitespace-nowrap text-[10px] font-bold text-white sm:text-sm">{t(label)}</span>
-              </span>
-            </li>
-          ))}
-        </ol>
-
-        <aside
-          aria-labelledby="registration-requirements-title"
-          className="mt-4 rounded-2xl border border-[#00D9FF]/25 bg-[#00D9FF]/10 p-4 sm:p-5"
-        >
-          <div className="flex items-start gap-3">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#00D9FF]/15 text-[#00D9FF]">
-              <ShieldAlert className="h-5 w-5" />
-            </div>
-            <div>
-              <h2
-                id="registration-requirements-title"
-                className="font-display text-base font-bold text-white sm:text-lg"
-              >
-                {t('Registration Requirements')}
-              </h2>
-              <ul className="mt-3 grid gap-2 text-xs leading-relaxed text-slate-200 sm:grid-cols-2 sm:text-sm">
-                {[
-                  'Open to students in Classes 10, 11, and 12.',
-                  'Teams have 1–3 students from the same school.',
-                  'Bring a working project or prototype.',
-                  'Bring your project, school IDs, and receipt on event day.',
-                ].map((requirement) => (
-                  <li key={requirement} className="flex items-start gap-2">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#FFC928]" />
-                    <span>{t(requirement)}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </aside>
-
         {!backendReady && (
           <div className="mt-8 flex items-start gap-3 rounded-2xl border border-amber-400/45 bg-amber-500/15 p-4 text-sm text-amber-100">
             <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-[#FFC928]" />
@@ -269,6 +221,46 @@ export function RegisterPage() {
         )}
 
         <form onSubmit={handleSubmit} noValidate className="mt-8 space-y-8">
+          {/* Section 1: Team Size */}
+          <section className="animate-rise-in glass-card rounded-3xl p-4 [animation-delay:100ms] sm:p-8">
+            <div className="flex items-center gap-3 border-b border-white/10 pb-4">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#1746D2]/40 text-[#00D9FF]">
+                <Users className="h-5 w-5" />
+              </div>
+              <div>
+                <h2 className="font-display text-lg font-bold text-white sm:text-xl">{t('1. Team Size')}</h2>
+                <p className="text-xs text-slate-300">{t('Choose Solo, 2 Students, or 3 Students')}</p>
+              </div>
+            </div>
+
+            <div className="mt-6">
+              <span className="block text-xs font-semibold text-slate-200">
+                {t('Number of Team Members')} <span className="text-rose-400">*</span>
+              </span>
+              <div className="mt-2 grid grid-cols-3 gap-2 sm:gap-3">
+                {([1, 2, 3] as const).map((count) => (
+                  <button
+                    key={count}
+                    type="button"
+                    onClick={() => handleMemberCountChange(count)}
+                    aria-label={count === 1 ? t('1 Student (Solo)') : `${count} ${t('Students')}`}
+                    className={`flex min-h-[56px] flex-col items-center justify-center gap-1 rounded-xl border text-xs font-bold transition sm:min-h-[48px] sm:flex-row sm:gap-2 sm:text-sm ${
+                      form.memberCount === count
+                        ? 'border-[#00D9FF] bg-[#00D9FF]/20 text-[#00D9FF] shadow-md shadow-[#00D9FF]/15'
+                        : 'border-white/15 bg-white/5 text-slate-300 hover:bg-white/10'
+                    }`}
+                  >
+                    <Users className="h-4 w-4" />
+                    <span>{count === 1 ? t('Solo') : `${count} ${t('Students')}`}</span>
+                  </button>
+                ))}
+              </div>
+              {errors.memberCount && (
+                <p className="mt-1 text-xs text-rose-300">{t(errors.memberCount)}</p>
+              )}
+            </div>
+          </section>
+
           {/* Section 1: Team Information */}
           <section className="animate-rise-in glass-card rounded-3xl p-4 [animation-delay:100ms] sm:p-8">
             <div className="flex items-center gap-3 border-b border-white/10 pb-4">
@@ -276,30 +268,15 @@ export function RegisterPage() {
                 <Rocket className="h-5 w-5" />
               </div>
               <div>
-                <h2 className="font-display text-lg font-bold text-white sm:text-xl">{t('1. Team & Project Info')}</h2>
-                <p className="text-xs text-slate-300">{t('Describe your project and team size')}</p>
+                <h2 className="font-display text-lg font-bold text-white sm:text-xl">{t('2. Project Details')}</h2>
+                <p className="text-xs text-slate-300">{t('Describe the project you will present')}</p>
               </div>
             </div>
 
             <div className="mt-6 grid gap-5 sm:grid-cols-2">
-              <div>
-                <label htmlFor="teamName" className="block text-xs font-semibold text-slate-200">
-                  {t('Team Name')} <span className="text-rose-400">*</span>
-                </label>
-                <input
-                  id="teamName"
-                  type="text"
-                  value={form.teamName}
-                  onChange={(e) => setForm((p) => ({ ...p, teamName: e.target.value }))}
-                  placeholder={t('e.g., Quantum Sparks')}
-                  className="mt-1.5 w-full rounded-xl border border-white/15 bg-[#080D2B]/80 px-4 py-3 text-sm text-white placeholder-slate-400 outline-none focus:border-[#00D9FF] focus:ring-2 focus:ring-[#00D9FF]/30"
-                />
-                {errors.teamName && <p className="mt-1 text-xs text-rose-300">{t(errors.teamName)}</p>}
-              </div>
-
               <div className="sm:col-span-2">
                 <label htmlFor="projectTitle" className="block text-xs font-semibold text-slate-200">
-                  {t('Project Title')} <span className="text-rose-400">*</span>
+                  {t('Project Name')} <span className="text-rose-400">*</span>
                 </label>
                 <input
                   id="projectTitle"
@@ -363,32 +340,6 @@ export function RegisterPage() {
                 </div>
               </div>
 
-              <div className="sm:col-span-2">
-                <span className="block text-xs font-semibold text-slate-200">
-                  {t('Number of Team Members')} <span className="text-rose-400">*</span>
-                </span>
-                <div className="mt-2 grid grid-cols-3 gap-2 sm:gap-3">
-                  {([1, 2, 3] as const).map((count) => (
-                    <button
-                      key={count}
-                      type="button"
-                      onClick={() => handleMemberCountChange(count)}
-                      aria-label={count === 1 ? t('1 Student (Solo)') : `${count} ${t('Students')}`}
-                      className={`flex min-h-[56px] flex-col items-center justify-center gap-1 rounded-xl border text-xs font-bold transition sm:min-h-[48px] sm:flex-row sm:gap-2 sm:text-sm ${
-                        form.memberCount === count
-                          ? 'border-[#00D9FF] bg-[#00D9FF]/20 text-[#00D9FF] shadow-md shadow-[#00D9FF]/15'
-                          : 'border-white/15 bg-white/5 text-slate-300 hover:bg-white/10'
-                      }`}
-                    >
-                      <Users className="h-4 w-4" />
-                      <span>{count === 1 ? t('Solo') : `${count} ${t('Students')}`}</span>
-                    </button>
-                  ))}
-                </div>
-                {errors.memberCount && (
-                  <p className="mt-1 text-xs text-rose-300">{t(errors.memberCount)}</p>
-                )}
-              </div>
             </div>
           </section>
 
@@ -400,7 +351,7 @@ export function RegisterPage() {
               </div>
               <div>
                 <h2 className="font-display text-lg font-bold text-white sm:text-xl">
-                  {t('2. Student Information')} ({form.memberCount}{' '}
+                  {t('3. Student Information')} ({form.memberCount}{' '}
                   {form.memberCount === 1 ? t('Member') : t('Members')})
                 </h2>
                 <p className="text-xs text-slate-300">
@@ -434,40 +385,13 @@ export function RegisterPage() {
               </div>
               <div>
                 <h2 className="font-display text-lg font-bold text-white sm:text-xl">
-                  {t('3. Team Leader & Optional Mentor Details')}
+                  {t('4. School & Optional Mentor Details')}
                 </h2>
                 <p className="text-xs text-slate-300">{t('A teacher or mentor is optional; bring one if you wish.')}</p>
               </div>
             </div>
 
             <div className="mt-6 grid gap-5 sm:grid-cols-2">
-              <div>
-                <label
-                  htmlFor="teamLeaderIndex"
-                  className="block text-xs font-semibold text-slate-200"
-                >
-                  {t('Team Leader')} <span className="text-rose-400">*</span>
-                </label>
-                <select
-                  id="teamLeaderIndex"
-                  value={form.teamLeaderIndex}
-                  onChange={(e) =>
-                    setForm((p) => ({ ...p, teamLeaderIndex: Number(e.target.value) }))
-                  }
-                  className="mt-1.5 w-full rounded-xl border border-white/15 bg-[#080D2B]/80 px-4 py-3 text-sm text-white outline-none focus:border-[#00D9FF] focus:ring-2 focus:ring-[#00D9FF]/30"
-                >
-                  {activeMembers.map((m, idx) => (
-                    <option key={idx} value={idx}>
-                      {t('Member')} {idx + 1}
-                      {m.fullName.trim() ? `: ${m.fullName.trim()}` : ''}
-                    </option>
-                  ))}
-                </select>
-                {errors.teamLeaderIndex && (
-                  <p className="mt-1 text-xs text-rose-300">{t(errors.teamLeaderIndex)}</p>
-                )}
-              </div>
-
               <div>
                 <label htmlFor="district" className="block text-xs font-semibold text-slate-200">
                   {t('School District')} <span className="text-rose-400">*</span>
@@ -572,11 +496,45 @@ export function RegisterPage() {
               ) : (
                 <>
                   <Rocket className="h-5 w-5" />
-                  <span>{t('Submit Team Registration')}</span>
+                  <span>
+                    {t(form.memberCount === 1 ? 'Submit Registration' : 'Submit Team Registration')}
+                  </span>
                 </>
               )}
             </button>
           </div>
+
+          <aside
+            aria-labelledby="registration-requirements-title"
+            className="rounded-2xl border border-[#00D9FF]/25 bg-[#00D9FF]/10 p-4 sm:p-5"
+          >
+            <div className="flex items-start gap-3">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#00D9FF]/15 text-[#00D9FF]">
+                <ShieldAlert className="h-5 w-5" />
+              </div>
+              <div>
+                <h2
+                  id="registration-requirements-title"
+                  className="font-display text-base font-bold text-white sm:text-lg"
+                >
+                  {t('Registration Requirements')}
+                </h2>
+                <ul className="mt-3 grid gap-2 text-xs leading-relaxed text-slate-200 sm:grid-cols-2 sm:text-sm">
+                  {[
+                    'Open to students in Classes 10, 11, and 12.',
+                    'Teams have 1–3 students from the same school.',
+                    'Bring a working project or prototype.',
+                    'Bring your project, school IDs, and receipt on event day.',
+                  ].map((requirement) => (
+                    <li key={requirement} className="flex items-start gap-2">
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#FFC928]" />
+                      <span>{t(requirement)}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </aside>
         </form>
       </div>
     </div>

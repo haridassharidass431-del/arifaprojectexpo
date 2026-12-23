@@ -17,11 +17,11 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div className="lg:col-span-2">
-            <div className="inline-block rounded-2xl bg-white px-4 py-2.5 shadow-lg">
+            <div className="inline-block overflow-hidden rounded-full bg-white shadow-lg">
               <img
                 src={COLLEGE_ASSETS.officialLogo}
                 alt={t('Official college logo')}
-                className="h-12 w-auto object-contain"
+                className="h-16 w-16 rounded-full object-cover sm:h-20 sm:w-20"
               />
             </div>
             <h3 className="mt-5 font-display text-xl font-bold text-white">

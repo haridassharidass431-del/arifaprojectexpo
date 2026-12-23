@@ -62,7 +62,7 @@ export function StudentMemberFields({
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor={`${prefix}-fullName`} className="block text-xs font-semibold text-slate-200">
-            {t('Full Name')} <span className="text-rose-400">*</span>
+            {t('Student Name')} <span className="text-rose-400">*</span>
           </label>
           <input
             id={`${prefix}-fullName`}
@@ -119,46 +119,45 @@ export function StudentMemberFields({
           )}
         </div>
 
-        <div>
-          <label htmlFor={`${prefix}-phone`} className="block text-xs font-semibold text-slate-200">
-            {t('Mobile Number (India)')}{' '}
-            {isLeader ? (
-              <span className="text-rose-400">*</span>
-            ) : (
-              <span className="text-slate-400">({t('Optional')})</span>
-            )}
-          </label>
-          <input
-            id={`${prefix}-phone`}
-            type="tel"
-            inputMode="numeric"
-            maxLength={14}
-            value={member.phone}
-            onChange={(e) => onChange(index, 'phone', e.target.value)}
-            placeholder={t('10-digit mobile (e.g., 9876543210)')}
-            className={inputClass('phone')}
-          />
-          {errors[`${prefix}.phone`] && (
-            <p className="mt-1 text-xs text-rose-300">{t(errors[`${prefix}.phone`])}</p>
-          )}
-        </div>
+        {isLeader && (
+          <>
+            <div>
+              <label htmlFor={`${prefix}-phone`} className="block text-xs font-semibold text-slate-200">
+                {t('Mobile Number (India)')} <span className="text-rose-400">*</span>
+              </label>
+              <input
+                id={`${prefix}-phone`}
+                type="tel"
+                inputMode="numeric"
+                maxLength={14}
+                value={member.phone}
+                onChange={(e) => onChange(index, 'phone', e.target.value)}
+                placeholder={t('10-digit mobile (e.g., 9876543210)')}
+                className={inputClass('phone')}
+              />
+              {errors[`${prefix}.phone`] && (
+                <p className="mt-1 text-xs text-rose-300">{t(errors[`${prefix}.phone`])}</p>
+              )}
+            </div>
 
-        <div className="sm:col-span-2">
-          <label htmlFor={`${prefix}-email`} className="block text-xs font-semibold text-slate-200">
-            {t('Email Address')} <span className="text-slate-400">({t('Optional')})</span>
-          </label>
-          <input
-            id={`${prefix}-email`}
-            type="email"
-            value={member.email}
-            onChange={(e) => onChange(index, 'email', e.target.value)}
-            placeholder="student@example.com"
-            className={inputClass('email')}
-          />
-          {errors[`${prefix}.email`] && (
-            <p className="mt-1 text-xs text-rose-300">{t(errors[`${prefix}.email`])}</p>
-          )}
-        </div>
+            <div className="sm:col-span-2">
+              <label htmlFor={`${prefix}-email`} className="block text-xs font-semibold text-slate-200">
+                {t('Email Address')} <span className="text-slate-400">({t('Optional')})</span>
+              </label>
+              <input
+                id={`${prefix}-email`}
+                type="email"
+                value={member.email}
+                onChange={(e) => onChange(index, 'email', e.target.value)}
+                placeholder="student@example.com"
+                className={inputClass('email')}
+              />
+              {errors[`${prefix}.email`] && (
+                <p className="mt-1 text-xs text-rose-300">{t(errors[`${prefix}.email`])}</p>
+              )}
+            </div>
+          </>
+        )}
       </div>
     </div>
   );
